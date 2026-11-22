@@ -2,7 +2,6 @@ export const siteConfig = {
   name: 'AGRAME Solutions',
   owner: 'Zakariya AGRAME',
   role: "Ingénieur d'études & expert IRVE — CFO / CFA",
-  email: 'agrame.zakariya.97@gmail.com',
   phone: '+33 7 80 84 74 75',
   location: 'Lyon · Auvergne-Rhône-Alpes',
   linkedin: 'https://www.linkedin.com/in/zagrame',

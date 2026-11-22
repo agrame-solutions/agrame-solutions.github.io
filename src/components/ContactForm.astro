@@ -1,0 +1,137 @@
+---
+/**
+ * Formulaire de contact statique.
+ * L'adresse du destinataire n'est jamais affichée : elle est remplacée par le
+ * jeton « Invisible email » de FormSubmit quand il est fourni, sinon encodée
+ * en hexadécimal et reconstruite côté navigateur au moment de l'envoi.
+ */
+const token = (import.meta.env.PUBLIC_CONTACT_TOKEN ?? '').trim();
+const encodedEmail = '616772616d652e7a616b617269612e393740676d61696c2e636f6d';
+---
+
+<form
+  id="contact-form"
+  class="mt-8 grid gap-5"
+  method="post"
+  action="#contact"
+  data-token={token}
+  data-email={encodedEmail}
+>
+  <div class="grid gap-2">
+    <label for="contact-name" class="font-mono text-[10px] uppercase tracking-[0.16em] text-steel">
+      Nom
+    </label>
+    <input
+      id="contact-name"
+      name="name"
+      type="text"
+      required
+      autocomplete="name"
+      placeholder="Votre nom"
+      class="w-full border border-line bg-paper px-4 py-3 text-[0.9375rem] text-ink placeholder:text-steel/70 focus:border-ink focus:outline-none"
+    />
+  </div>
+
+  <div class="grid gap-2">
+    <label for="contact-email" class="font-mono text-[10px] uppercase tracking-[0.16em] text-steel">
+      Votre email
+    </label>
+    <input
+      id="contact-email"
+      name="email"
+      type="email"
+      required
+      autocomplete="email"
+      placeholder="vous@exemple.fr"
+      class="w-full border border-line bg-paper px-4 py-3 text-[0.9375rem] text-ink placeholder:text-steel/70 focus:border-ink focus:outline-none"
+    />
+  </div>
+
+  <div class="grid gap-2">
+    <label for="contact-subject" class="font-mono text-[10px] uppercase tracking-[0.16em] text-steel">
+      Objet <span class="normal-case tracking-normal">(facultatif)</span>
+    </label>
+    <input
+      id="contact-subject"
+      name="_subject"
+      type="text"
+      value="Message depuis le portfolio AGRAME Solutions"
+      autocomplete="off"
+      placeholder="Sujet de votre message"
+      class="w-full border border-line bg-paper px-4 py-3 text-[0.9375rem] text-ink placeholder:text-steel/70 focus:border-ink focus:outline-none"
+    />
+  </div>
+
+  <div class="grid gap-2">
+    <label for="contact-message" class="font-mono text-[10px] uppercase tracking-[0.16em] text-steel">
+      Message
+    </label>
+    <textarea
+      id="contact-message"
+      name="message"
+      rows="5"
+      required
+      placeholder="Votre message"
+      class="w-full resize-y border border-line bg-paper px-4 py-3 text-[0.9375rem] leading-relaxed text-ink placeholder:text-steel/70 focus:border-ink focus:outline-none"
+    ></textarea>
+  </div>
+
+  <input type="hidden" name="_template" value="table" />
+  <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <div class="mt-1 flex flex-wrap items-center gap-4">
+    <button
+      type="submit"
+      class="inline-flex items-center gap-2 border border-ink bg-ink px-5 py-3 font-mono text-[10px] uppercase tracking-[0.16em] text-paper transition-colors hover:border-yellow hover:bg-yellow hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
+    >
+      Envoyer le message
+    </button>
+    <p
+      id="contact-status"
+      role="status"
+      aria-live="polite"
+      class="font-mono text-[10px] uppercase tracking-[0.12em] text-steel"
+    >
+    </p>
+  </div>
+
+  <noscript>
+    <p class="text-[0.875rem] text-ink/75">
+      Le formulaire nécessite JavaScript. Vous pouvez aussi me contacter via
+      <a class="link-underline font-medium" href="https://www.linkedin.com/in/zagrame" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+    </p>
+  </noscript>
+</form>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('contact-status');
+
+  if (form && status) {
+    const decode = (hex: string): string =>
+      (hex.match(/.{2}/g) ?? []).map((h) => String.fromCharCode(parseInt(h, 16))).join('');
+
+    const target = form.dataset.token || decode(form.dataset.email ?? '');
+    const endpoint = `https://formsubmit.co/ajax/${target}`;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      status.textContent = 'Envoi en cours…';
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+
+        if (!response.ok) throw new Error('Envoi refusé');
+
+        form.reset();
+        status.textContent = 'Message envoyé — merci, je vous réponds dès que possible.';
+      } catch {
+        status.textContent = 'Envoi impossible — contactez-moi via LinkedIn.';
+      }
+    });
+  }
+</script>

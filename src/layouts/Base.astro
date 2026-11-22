@@ -23,7 +23,6 @@ const jsonLd = {
       '@id': `${origin.origin}#person`,
       name: siteConfig.owner,
       jobTitle: siteConfig.role,
-      email: `mailto:${siteConfig.email}`,
       url: canonical.href,
       sameAs: [siteConfig.linkedin],
       address: {
@@ -52,7 +51,6 @@ const jsonLd = {
       name: siteConfig.name,
       description,
       url: canonical.href,
-      email: siteConfig.email,
       areaServed: { '@type': 'AdministrativeArea', name: 'Auvergne-Rhône-Alpes' },
       founder: { '@id': `${origin.origin}#person` },
       knowsLanguage: ['fr', 'en'],

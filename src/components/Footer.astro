@@ -14,7 +14,7 @@ const year = new Date().getFullYear();
           <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-paper/60">Solutions</span>
         </p>
         <p class="mt-4 max-w-xs text-[0.9375rem] leading-relaxed text-paper/65">
-          Portfolio professionnel personnel de Zakariya AGRAME. Ingénierie d'infrastructures de recharge pour véhicules électriques, CFO / CFA & réseaux.
+          Ingénierie d'infrastructures de recharge pour véhicules électriques, CFO / CFA & réseaux.
         </p>
         <p class="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-paper/60">
           {siteConfig.location}
@@ -35,7 +35,7 @@ const year = new Date().getFullYear();
       <div class="md:col-span-3">
         <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-paper/60">Contact & Liens</p>
         <ul class="mt-4 space-y-2 font-mono text-[11px] tracking-[0.06em]">
-          <li><a class="link-underline text-paper/70 hover:text-paper" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>
+          <li><a class="link-underline text-paper/70 hover:text-paper" href={withBase('/#contact')}>Formulaire de contact</a></li>
           <li><a class="link-underline text-paper/70 hover:text-paper" href={siteConfig.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
           <li><a class="link-underline text-paper/70 hover:text-paper" href={withBase(siteConfig.cv)} download>CV (PDF)</a></li>
         </ul>
@@ -43,7 +43,7 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="mt-12 flex flex-col gap-3 border-t border-paper/15 pt-6 font-mono text-[10px] uppercase tracking-[0.14em] text-paper/60 md:flex-row md:items-center md:justify-between">
-      <p>© {year} {siteConfig.owner} — Portfolio professionnel personnel</p>
+      <p>© {year} {siteConfig.owner}</p>
       <p><a class="link-underline hover:text-paper/70" href={withBase('/mentions-legales/')}>Mentions légales</a></p>
     </div>
   </div>
