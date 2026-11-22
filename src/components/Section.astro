@@ -1,0 +1,41 @@
+---
+interface Props {
+  id: string;
+  index: string;
+  title: string;
+  eyebrow?: string;
+  tone?: 'paper' | 'surface' | 'ink';
+  class?: string;
+}
+
+const { id, index, title, eyebrow, tone = 'paper', class: extra = '' } = Astro.props;
+
+const tones = {
+  paper: { section: 'bg-paper text-ink', tick: 'border-line', rule: 'bg-line', muted: 'text-steel' },
+  surface: { section: 'bg-surface text-ink', tick: 'border-line', rule: 'bg-line', muted: 'text-steel' },
+  ink: { section: 'bg-ink text-paper', tick: 'border-paper/25', rule: 'bg-paper/20', muted: 'text-paper/55' },
+} as const;
+
+const t = tones[tone];
+---
+
+<section id={id} aria-labelledby={`${id}-title`} class:list={['relative', t.section, extra]}>
+  <div class="container-page relative py-20 md:py-28 lg:py-32">
+    <span aria-hidden="true" class:list={['absolute left-4 top-6 h-3 w-3 border-l border-t md:left-7', t.tick]}></span>
+    <span aria-hidden="true" class:list={['absolute right-4 top-6 h-3 w-3 border-r border-t md:right-7', t.tick]}></span>
+    <span aria-hidden="true" class:list={['absolute bottom-6 left-4 h-3 w-3 border-b border-l md:left-7', t.tick]}></span>
+    <span aria-hidden="true" class:list={['absolute bottom-6 right-4 h-3 w-3 border-b border-r md:right-7', t.tick]}></span>
+
+    <div class="flex items-baseline gap-4 md:gap-6">
+      <span class:list={['font-mono text-[11px] tracking-[0.2em]', t.muted]}>{index}</span>
+      <span class:list={['h-px flex-1', t.rule]}></span>
+      {eyebrow && <span class:list={['font-mono text-[10px] uppercase tracking-[0.18em]', t.muted]}>{eyebrow}</span>}
+    </div>
+
+    <h2 id={`${id}-title`} class="mt-8 max-w-3xl text-[clamp(1.75rem,3.6vw,2.75rem)] md:mt-10">
+      {title}
+    </h2>
+
+    <slot />
+  </div>
+</section>

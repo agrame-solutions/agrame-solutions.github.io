@@ -1,0 +1,10 @@
+﻿import sharp from "sharp";
+import fs from "node:fs/promises";
+await fs.mkdir("src/assets", { recursive: true });
+const p = await sharp("1763818864167.jfif").metadata();
+console.log("portrait", p.width, p.height, p.format);
+const b = await sharp("1761130917719.jfif").metadata();
+console.log("banner", b.width, b.height, b.format);
+await sharp("1763818864167.jfif").resize(900, 900, { fit: "cover" }).jpeg({ quality: 92 }).toFile("src/assets/portrait-raw.jpg");
+await sharp("1761130917719.jfif").jpeg({ quality: 92 }).toFile("src/assets/banner-raw.jpg");
+console.log("ok");

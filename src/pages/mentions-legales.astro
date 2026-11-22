@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig } from '../config';
+---
+
+<Base
+  title="Mentions légales — AGRAME Solutions"
+  description="Éditeur, hébergement, données personnelles et propriété intellectuelle du site AGRAME Solutions."
+>
+  <Nav />
+
+  <main id="contenu">
+    <div class="container-page py-16 md:py-24">
+      <p class="eyebrow">Informations légales</p>
+      <h1 class="mt-6 text-[clamp(2rem,4.5vw,3rem)]">Mentions légales</h1>
+
+      <div class="prose-agrame mt-12">
+        <h2>Éditeur du site</h2>
+        <p>
+          {siteConfig.owner} — ingénieur en activité salariée, {siteConfig.location}.
+          Contact : <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.
+          Directeur de la publication : {siteConfig.owner}.
+        </p>
+
+        <h2>Hébergement</h2>
+        <p>
+          Le site est hébergé en statique par GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street,
+          San Francisco, CA 94107, États-Unis.
+        </p>
+
+        <h2>Données personnelles</h2>
+        <p>
+          Ce site est entièrement statique : il ne dépose aucun cookie, ne collecte aucun formulaire
+          et n’alimente aucune base de données. Aucune donnée n’est revendue ni transmise à des fins
+          commerciales.
+        </p>
+        <p>
+          Les seules données personnelles publiées sont celles explicitement figurant sur le site
+          (identité, coordonnées professionnelles et profil LinkedIn). Pour toute question, écrivez à
+          <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.
+        </p>
+
+        <h2>Propriété intellectuelle</h2>
+        <p>
+          Les textes, schémas et éléments graphiques de ce site sont la propriété de {siteConfig.owner},
+          sauf mention contraire. Toute reproduction sans autorisation écrite est interdite.
+        </p>
+
+        <h2>Responsabilité</h2>
+        <p>
+          Les informations publiées sont fournies à titre indicatif et ne constituent pas une offre
+          de prestation ni un engagement contractuel. Ce site présente un parcours et des réalisations
+          à des fins de démonstration technique.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Base>

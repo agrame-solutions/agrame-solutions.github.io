@@ -1,0 +1,28 @@
+---
+interface Entry {
+  period: string;
+  role: string;
+  place: string;
+  detail: string;
+}
+
+interface Props {
+  entries: Entry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ol class="mt-10 border-l border-line">
+  {
+    entries.map((entry) => (
+      <li class="relative pb-8 pl-6 last:pb-0" data-reveal>
+        <span aria-hidden="true" class="absolute -left-[3px] top-[0.6rem] block h-[5px] w-[5px] bg-yellow" />
+        <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-steel">{entry.period}</p>
+        <p class="mt-1.5 text-[1rem] font-semibold leading-snug tracking-[-0.02em]">{entry.role}</p>
+        <p class="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-yellow-ink">{entry.place}</p>
+        <p class="mt-2 max-w-prose text-[0.9375rem] leading-relaxed text-steel">{entry.detail}</p>
+      </li>
+    ))
+  }
+</ol>

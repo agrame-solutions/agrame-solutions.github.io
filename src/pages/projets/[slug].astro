@@ -1,0 +1,117 @@
+---
+import { getCollection, render } from 'astro:content';
+
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import CtaButton from '../../components/CtaButton.astro';
+import { withBase } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const projets = await getCollection('projets');
+  return projets.map((projet) => ({ params: { slug: projet.id }, props: { projet } }));
+}
+
+const { projet } = Astro.props;
+const { Content } = await render(projet);
+
+const tous = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
+const position = tous.findIndex((item) => item.id === projet.id);
+const precedent = tous[position - 1];
+const suivant = tous[position + 1];
+
+const title = `${projet.data.client} — ${projet.data.title} | AGRAME Solutions`;
+---
+
+<Base title={title} description={projet.data.resume}>
+  <Nav />
+
+  <main id="contenu">
+    <article>
+      <header class="border-b border-line">
+        <div class="container-page py-12 md:py-16">
+          <nav aria-label="Fil d’Ariane" class="font-mono text-[10px] uppercase tracking-[0.14em] text-steel">
+            <ol class="flex flex-wrap items-center gap-2">
+              <li><a class="link-underline hover:text-ink" href={withBase('/')}>Accueil</a></li>
+              <li aria-hidden="true">/</li>
+              <li><a class="link-underline hover:text-ink" href={`${withBase('/')}#realisations`}>Réalisations</a></li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" class="text-ink/60">{projet.data.client}</li>
+            </ol>
+          </nav>
+
+          <p class="mt-10 font-mono text-[10px] uppercase tracking-[0.18em] text-yellow-ink">
+            {projet.data.annee} · {projet.data.typologie}
+          </p>
+
+          <h1 class="mt-4 max-w-4xl text-[clamp(2rem,4.6vw,3.25rem)]">{projet.data.title}</h1>
+
+          <p class="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-steel">{projet.data.resume}</p>
+
+          <dl class="mt-10 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-3">
+            {
+              projet.data.metrics.map((metric) => (
+                <div class="bg-surface px-5 py-4">
+                  <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-steel">{metric.label}</dt>
+                  <dd class="mt-1.5 text-[1.125rem] font-semibold tracking-[-0.03em]">{metric.value}</dd>
+                </div>
+              ))
+            }
+            <div class="bg-surface px-5 py-4">
+              <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-steel">Client</dt>
+              <dd class="mt-1.5 text-[0.9375rem] font-semibold">{projet.data.client}</dd>
+            </div>
+          </dl>
+        </div>
+      </header>
+
+      <div class="container-page py-14 md:py-20">
+        <div class="prose-agrame">
+          <Content />
+        </div>
+      </div>
+
+      <div class="border-t border-line bg-surface">
+        <div class="container-page flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-steel">Poursuivre la lecture</p>
+            <p class="mt-2 text-[1.0625rem] font-semibold tracking-[-0.02em]">
+              Retrouvez l’ensemble des réalisations et références.
+            </p>
+          </div>
+          <CtaButton href={`${withBase('/')}#realisations`} label="Tous les projets" />
+        </div>
+      </div>
+
+      <nav aria-label="Autres réalisations" class="border-t border-line">
+        <div class="container-page grid gap-px bg-line md:grid-cols-2">
+          {
+            precedent && (
+              <a class="group bg-paper p-6 md:p-8" href={withBase(`/projets/${precedent.id}/`)}>
+                <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-steel">← Précédent</span>
+                <span class="mt-2 block text-[1rem] font-semibold group-hover:underline decoration-yellow decoration-2 underline-offset-4">
+                  {precedent.data.client}
+                </span>
+              </a>
+            )
+          }
+          {
+            suivant && (
+              <a
+                class="group bg-paper p-6 text-right md:p-8"
+                href={withBase(`/projets/${suivant.id}/`)}
+              >
+                <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-steel">Suivant →</span>
+                <span class="mt-2 block text-[1rem] font-semibold group-hover:underline decoration-yellow decoration-2 underline-offset-4">
+                  {suivant.data.client}
+                </span>
+              </a>
+            )
+          }
+        </div>
+      </nav>
+    </article>
+  </main>
+
+  <Footer />
+</Base>

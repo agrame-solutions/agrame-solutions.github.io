@@ -1,0 +1,47 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  variant?: 'primary' | 'ghost' | 'light';
+  class?: string;
+  external?: boolean;
+}
+
+const { href, label, variant = 'primary', class: extra = '', external = false } = Astro.props;
+
+const variants = {
+  primary: 'border-ink bg-yellow text-ink hover:bg-ink hover:text-paper',
+  ghost: 'border-line text-ink hover:border-ink hover:bg-ink hover:text-paper',
+  light: 'border-paper/25 text-paper hover:border-paper hover:bg-paper hover:text-ink',
+} as const;
+---
+
+<a
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  class:list={[
+    'group inline-flex items-center justify-between gap-6 border px-5 py-3.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-200',
+    variants[variant],
+    extra,
+  ]}
+>
+  <span>{label}</span>
+  <svg width="16" height="9" viewBox="0 0 16 9" fill="none" aria-hidden="true" class="shrink-0">
+    {external ? (
+      <path
+        d="M3 1h8v8M11 1L2 10"
+        stroke="currentColor"
+        stroke-width="1.2"
+        stroke-linecap="square"
+      />
+    ) : (
+      <path
+        d="M0 4.5h13.5M10.5 1.5l3 3-3 3"
+        stroke="currentColor"
+        stroke-width="1.2"
+        stroke-linecap="square"
+      />
+    )}
+  </svg>
+</a>

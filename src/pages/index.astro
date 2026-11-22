@@ -1,0 +1,448 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+
+import PortfolioGrid from '../components/portfolio/PortfolioGrid.astro';
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Section from '../components/Section.astro';
+import CtaButton from '../components/CtaButton.astro';
+import ProofStrip from '../components/ProofStrip.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import MethodDiagram from '../components/MethodDiagram.astro';
+import Timeline from '../components/Timeline.astro';
+
+import { withBase } from '../lib/url';
+import { siteConfig } from '../config';
+import portrait from '../assets/portrait.jpg';
+
+const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
+
+const title = 'AGRAME Solutions — Ingénierie IRVE, études électriques & CFO/CFA';
+const description =
+  "Études d'exécution, notes de calcul, visites techniques et chiffrage d'infrastructures de recharge AC/DC jusqu'à 1 MW. Basé en Auvergne-Rhône-Alpes.";
+
+const services = [
+  {
+    index: '01',
+    title: 'Dimensionnement & notes de calcul',
+    description: 'Chaque hypothèse est écrite, chaque résultat est reproductible et opposable.',
+    items: [
+      'Bilan de puissance et sélectivité',
+      'Notes de calcul CANECO-BT',
+      'Chutes de tension, sections, protections',
+      'Coordination des protections HT / BT',
+    ],
+  },
+  {
+    index: '02',
+    title: 'Conception & plans',
+    description: 'Des livrables directement exploitables par l’installateur et le bureau de contrôle.',
+    items: [
+      'APS, APD, EXE',
+      'Schémas unifilaires et de principe',
+      'Plans d’implantation et de cheminement',
+      'Contraintes de génie civil intégrées',
+    ],
+  },
+  {
+    index: '03',
+    title: 'Visites techniques & CRVT',
+    description: 'Le terrain décide. Le relevé est la première pièce du dossier.',
+    items: [
+      'CRVT approfondis et relevés de site',
+      'Diagnostic de stations hors service',
+      'Remise en exploitation et levée de réserves',
+      'Contrôle de conformité avant réception',
+    ],
+  },
+  {
+    index: '04',
+    title: 'Chiffrage & appels d’offres',
+    description: 'Du bordereau à la facture, avec la même traçabilité.',
+    items: [
+      'BPU, DQE et chiffrage détaillé',
+      'Marchés publics (DAE Lot 3) et privés',
+      'Analyse de consultation et variantes',
+      'Suivi budgétaire de l’avant-vente à la facturation',
+    ],
+  },
+];
+
+const partners = [
+  {
+    label: 'Bureaux d’études',
+    title: 'Absorber la charge de pics',
+    text: 'Un renfort sur les phases EXE, notes de calcul ou chiffrage, avec vos trames et vos standards. Le livrable revient prêt à signer.',
+  },
+  {
+    label: 'Installateurs IRVE',
+    title: 'Sécuriser l’avant-chantier',
+    text: 'Étude d’exécution, plans conformes et dossier de réception. Moins d’allers-retours avec le bureau de contrôle, moins d’arrêts de chantier.',
+  },
+  {
+    label: 'Maîtrise d’œuvre',
+    title: 'Tenir le planning technique',
+    text: 'Visites techniques, avis sur variantes et contrôle de conformité. Un regard d’ingénieur d’études qui connaît aussi la pose.',
+  },
+];
+
+const parcours = [
+  {
+    period: 'Avril 2024 — aujourd’hui',
+    role: 'Ingénieur d’études-développement & responsable maintenance',
+    place: 'SOGETREL · Rhône-Alpes',
+    detail:
+      'Stage, puis alternance, puis CDI. Études d’exécution, appels d’offres, chiffrage et maintenance sur l’ensemble de la région.',
+  },
+  {
+    period: '2022 — 2025',
+    role: 'Master EEEA (T3I) — Major de promotion, mention Très Bien',
+    place: 'Université Jean Monnet / IUT de Roanne',
+    detail: 'Électronique, énergie électrique, automatique. Deux années classé premier de promotion.',
+  },
+  {
+    period: '2017 — 2020',
+    role: 'Diplôme d’ingénieur d’État — Génie électrique',
+    place: 'ENSAM Casablanca',
+    detail: 'Formation généraliste en génie électrique : machines, réseaux, automatismes, projets industriels.',
+  },
+  {
+    period: '2020 — 2023',
+    role: 'Chef de projet & responsable d’activité',
+    place: 'AGRAME FARM · Souss-Massa',
+    detail:
+      'Direction opérationnelle d’un domaine de 8,86 ha : planification, énergie, maintenance des pompages électriques.',
+  },
+];
+
+const logiciels = [
+  'CANECO-BT',
+  'AutoCAD',
+  'Dialux EVO',
+  'PVSyst',
+  'Sunny Design',
+  'Praxedo',
+  'TIA Portal',
+  'MATLAB / Simulink',
+  'Power BI',
+  'Python',
+];
+
+const normes = ['NF C 15-100', 'Décret IRVE', 'CCS2', 'MCS', 'Marchés publics'];
+---
+
+<Base title={title} description={description}>
+  <Nav />
+
+  <main id="contenu">
+    <!-- 00 — HERO -->
+    <section class="border-b border-line" aria-labelledby="hero-title">
+      <div class="container-page grid items-center gap-14 py-14 md:py-20 lg:grid-cols-12 lg:gap-10 lg:py-24">
+        <div class="lg:col-span-7">
+          <p class="eyebrow flex items-center gap-3">
+            <span aria-hidden="true" class="inline-block h-1.5 w-1.5 bg-yellow"></span>
+            IRVE · CFO / CFA · Auvergne-Rhône-Alpes
+          </p>
+
+          <h1 id="hero-title" class="mt-7 text-[clamp(2.25rem,5.5vw,4rem)] leading-[0.98]">
+            L’ingénierie IRVE,
+            <span class="bg-yellow px-2 box-decoration-clone text-ink">de l'expression du besoin</span>
+            à la mise en service.
+          </h1>
+
+          <p class="mt-8 max-w-[50ch] text-[1.0625rem] leading-relaxed text-ink/75">
+            Expertise en études, pilotage et exécution de projets IRVE. De l’analyse du besoin aux notes de calcul,
+            en passant par les visites techniques, le dimensionnement, le chiffrage et le suivi des travaux.
+            Intervention sur des infrastructures de recharge AC/DC pouvant atteindre 1 MW.
+          </p>
+
+          <div class="mt-9 flex flex-wrap gap-3">
+            <CtaButton href="#realisations" label="Consulter mes projets" />
+            <CtaButton href={withBase(siteConfig.cv)} label="Télécharger le CV (PDF)" variant="ghost" />
+          </div>
+
+          <dl class="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-line pt-6">
+            <div>
+              <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-steel">Déploiement</dt>
+              <dd class="mt-1.5 text-[1.125rem] font-semibold tracking-[-0.03em]">+300 PdC</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-steel">Certifications</dt>
+              <dd class="mt-1.5 text-[1.125rem] font-semibold tracking-[-0.03em]">P1 · P2 · P3</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-steel">Habilitations</dt>
+              <dd class="mt-1.5 text-[1.125rem] font-semibold tracking-[-0.03em]">B2V · BR · BC</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="lg:col-span-5">
+          <figure class="relative border border-line bg-surface p-3">
+            <Image
+              src={portrait}
+              alt="Zakariya AGRAME, ingénieur d’études IRVE, casque de chantier"
+              widths={[320, 400]}
+              sizes="(min-width: 1024px) 380px, 72vw"
+              class="h-auto w-full"
+              loading="eager"
+              fetchpriority="high"
+            />
+            <figcaption
+              class="mt-3 flex items-baseline justify-between gap-4 border-t border-line pt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-steel"
+            >
+              <span>{siteConfig.owner}</span>
+              <span>Lyon · Auvergne-Rhône-Alpes</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 — PREUVES -->
+    <ProofStrip />
+
+    <!-- 02 — EXPERTISE -->
+    <Section id="expertise" index="02" title="De la note de calcul au dossier des ouvrages." eyebrow="Prestations">
+      <p class="mt-6 max-w-2xl text-[1.0625rem] leading-relaxed text-steel">
+        Quatre prestations qui se tiennent : un dimensionnement sans plan ne se pose pas, un plan sans
+        note de calcul ne se défend pas.
+      </p>
+
+      <div class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 md:mt-16">
+        {services.map((service) => <ServiceCard {...service} />)}
+      </div>
+
+      <div class="mt-14 grid gap-8 border-t border-line pt-8 md:grid-cols-2 md:mt-20">
+        <div>
+          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-steel">Logiciels métier</p>
+          <ul class="mt-4 flex flex-wrap gap-x-3 gap-y-2">
+            {
+              logiciels.map((item) => (
+                <li class="border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink/70">
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-steel">Normes & cadres</p>
+          <ul class="mt-4 flex flex-wrap gap-x-3 gap-y-2">
+            {
+              normes.map((item) => (
+                <li class="border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink/70">
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </Section>
+
+    <!-- 03 — MÉTHODE -->
+    <Section
+      id="methode"
+      index="03"
+      title="Huit étapes. Aucune ne démarre sans la précédente."
+      eyebrow="Méthode"
+      tone="surface"
+      class="tech-grid-light"
+    >
+      <p class="mt-6 max-w-2xl text-[1.0625rem] leading-relaxed text-steel">
+        La même chaîne pour une borne AC en parking et pour une station 1 MW. Ce qui change, c’est
+        l’épaisseur du dossier — pas l’ordre des vérifications.
+      </p>
+
+      <MethodDiagram />
+    </Section>
+
+    <!-- 04 — COLLABORATION -->
+    <Section
+      id="collaboration"
+      index="04"
+      title="Un renfort technique, pas un prestataire de plus."
+      eyebrow="Collaboration"
+    >
+      <div class="mt-12 grid gap-x-8 gap-y-10 md:grid-cols-3">
+        {
+          partners.map((partner) => (
+            <article class="border-t border-line pt-6" data-reveal>
+              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-yellow-ink">{partner.label}</p>
+              <h3 class="mt-4 text-[1.125rem] font-semibold leading-snug tracking-[-0.02em]">{partner.title}</h3>
+              <p class="mt-3 text-[0.9375rem] leading-relaxed text-steel">{partner.text}</p>
+              <a
+                href={siteConfig.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-underline mt-5 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink"
+              >
+                Voir le profil
+              </a>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="mt-14 border-l-2 border-yellow bg-surface p-6 md:mt-16 md:p-8" data-reveal>
+        <div class="grid gap-6 md:grid-cols-12 md:items-start">
+          <div class="md:col-span-5">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-steel">Mentorat</p>
+            <h3 class="mt-3 text-[1.25rem] font-semibold leading-tight tracking-[-0.03em]">
+              Étudiants et jeunes ingénieurs
+            </h3>
+          </div>
+          <div class="md:col-span-7">
+            <p class="text-[0.9375rem] leading-relaxed text-ink/75">
+              Relecture de livrables, méthodologie d’étude, préparation d’entretiens techniques. Un
+              accompagnement court et concret, sans programme tout fait.
+            </p>
+            <a
+              href={siteConfig.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-underline mt-4 inline-flex font-mono text-[10px] uppercase tracking-[0.16em] text-ink"
+            >
+              Voir le parcours
+            </a>
+          </div>
+        </div>
+      </div>
+    </Section>
+
+    <!-- 05 — RÉALISATIONS -->
+    <Section
+      id="realisations"
+      index="05"
+      title="Un portfolio bâti sur des retours d'expérience terrain."
+      eyebrow="Projets & Références"
+      tone="surface"
+    >
+      <p class="mt-6 max-w-2xl text-[1.0625rem] leading-relaxed text-steel">
+        Dossiers d'études et de déploiement réalisés pour des acteurs majeurs des marchés publics et privés.
+      </p>
+
+      <PortfolioGrid />
+    </Section>
+
+    <!-- 06 — PARCOURS -->
+    <Section
+      id="parcours"
+      index="06"
+      title="Double diplôme d’ingénieur, major de promotion, six ans de terrain."
+      eyebrow="Parcours"
+    >
+      <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-7">
+          <Timeline entries={parcours} />
+        </div>
+
+        <aside class="lg:col-span-5">
+          <div class="border border-line bg-surface p-6 md:p-8" data-reveal>
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-steel">Dossiers</p>
+            <ul class="mt-5 space-y-3">
+              <li>
+                <a
+                  class="group flex items-baseline justify-between gap-4 border-b border-line pb-3"
+                  href={withBase(siteConfig.cv)}
+                  download
+                >
+                  <span class="text-[0.9375rem] font-semibold group-hover:underline decoration-yellow decoration-2 underline-offset-4">
+                    CV — Zakariya AGRAME
+                  </span>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">PDF</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="group flex items-baseline justify-between gap-4 border-b border-line pb-3"
+                  href={withBase(siteConfig.dossier)}
+                  download
+                >
+                  <span class="text-[0.9375rem] font-semibold group-hover:underline decoration-yellow decoration-2 underline-offset-4">
+                    Dossier technique
+                  </span>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">PDF</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="group flex items-baseline justify-between gap-4"
+                  href={siteConfig.linkedin}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <span class="text-[0.9375rem] font-semibold group-hover:underline decoration-yellow decoration-2 underline-offset-4">
+                    Profil LinkedIn
+                  </span>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">↗</span>
+                </a>
+              </li>
+            </ul>
+
+            <p class="mt-6 font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-steel">
+              Habilitations BR · BC · B2V · B0/H0(V) · B1V
+              <br />
+              Certifications IRVE P1 · P2 · P3
+            </p>
+          </div>
+        </aside>
+      </div>
+    </Section>
+
+    <!-- 07 — CONTACT / LIENS -->
+    <Section
+      id="contact"
+      index="07"
+      title="Pour aller plus loin."
+      eyebrow="Contact & Liens"
+      tone="surface"
+    >
+      <div class="mt-12 grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-7">
+          <p class="max-w-xl text-[1.0625rem] leading-relaxed text-ink/75">
+            Ce site est un portfolio professionnel personnel : parcours, expertise IRVE / CFO / CFA
+            et réalisations. Pour échanger, le profil LinkedIn et les documents ci-dessous sont les
+            canaux directs.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <CtaButton href={siteConfig.linkedin} label="Profil LinkedIn" external={true} />
+            <CtaButton href={withBase(siteConfig.cv)} label="Télécharger le CV (PDF)" variant="ghost" />
+            <CtaButton href={withBase(siteConfig.dossier)} label="Dossier technique (PDF)" variant="ghost" />
+          </div>
+        </div>
+
+        <aside class="md:col-span-5">
+          <div class="border-t border-line pt-6">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-steel">Liens directs</p>
+            <ul class="mt-4 space-y-3">
+              <li>
+                <a class="link-underline text-[0.9375rem] font-medium" href={`mailto:${siteConfig.email}`}>
+                  {siteConfig.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  class="link-underline text-[0.9375rem] font-medium"
+                  href={siteConfig.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  linkedin.com/in/zagrame
+                </a>
+              </li>
+              <li class="font-mono text-[11px] uppercase tracking-[0.12em] text-steel">
+                {siteConfig.location}
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </Section>
+  </main>
+
+  <Footer />
+</Base>

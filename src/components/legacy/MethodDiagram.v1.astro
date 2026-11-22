@@ -1,0 +1,47 @@
+---
+/**
+ * Chaîne méthodologique IRVE.
+ * Rendu en HTML sémantique + CSS (pas de SVG) : lisible par les lecteurs d'écran,
+ * responsive sans media query JavaScript, et plus léger que n'importe quel plugin de graphe.
+ */
+const steps = [
+  { code: 'CRVT', title: 'Visite technique', detail: 'Relevé, contraintes, viabilisation' },
+  { code: 'APS', title: 'Esquisse', detail: 'Implantation, puissance, scénarios' },
+  { code: 'APD', title: 'Avant-projet', detail: 'Dimensionnement, unifilaire, BPU' },
+  { code: 'EXE', title: 'Exécution', detail: 'Plans définitifs, notes de calcul' },
+  { code: 'AO', title: 'Chiffrage', detail: 'Réponse aux appels d’offres' },
+  { code: 'CHT', title: 'Chantier', detail: 'Suivi, coordination, levée de réserves' },
+  { code: 'DOE', title: 'Dossier des ouvrages', detail: 'Plans conformes, essais, PV' },
+  { code: 'MES', title: 'Mise en service', detail: 'Supervision, maintenance' },
+];
+---
+
+<ol class="mt-12 grid grid-cols-1 gap-y-0 md:mt-16 md:grid-cols-4 lg:grid-cols-8" data-reveal>
+  {
+    steps.map((step, i) => (
+      <li class="group relative flex gap-4 border-l border-line pb-8 pl-6 md:border-l-0 md:border-t md:pb-0 md:pl-0 md:pt-6">
+        <span
+          aria-hidden="true"
+          class="absolute -left-[3px] top-2 block h-[5px] w-[5px] bg-ink md:-top-[3px] md:left-0"
+        ></span>
+        <div class="md:pr-4">
+          <p class="flex items-baseline gap-2">
+            <span class="font-mono text-[10px] tracking-[0.18em] text-steel">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <span class="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-yellow-ink">
+              {step.code}
+            </span>
+          </p>
+          <p class="mt-2 text-[0.9375rem] font-semibold leading-tight tracking-[-0.02em]">{step.title}</p>
+          <p class="mt-1.5 text-[0.8125rem] leading-snug text-steel">{step.detail}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<p class="mt-6 max-w-2xl font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-steel md:mt-10">
+  Chaque étape produit un livrable daté et versionné. Aucune phase ne démarre sans validation de la
+  précédente.
+</p>

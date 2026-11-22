@@ -1,0 +1,81 @@
+---
+/**
+ * Séquenceur d'Ingénierie — Chaîne de valeur IRVE.
+ * Une navigation immersive qui expose l'Action, le Risque maîtrisé et le Livrable.
+ */
+const phases = [
+  {
+    code: '01',
+    verbe: 'Analyser',
+    title: 'Visite technique',
+    risque: 'Erreurs de relevé, contraintes oubliées, viabilisation impossible',
+    livrable: 'CRVT (Compte-rendu de visite technique) + relevé terrain',
+  },
+  {
+    code: '02',
+    verbe: 'Étudier',
+    title: 'Conception & dimensionnement',
+    risque: 'Sélectivité défaillante, sections inadaptées, non-conformité NFC 15-100',
+    livrable: 'Schémas unifilaires, notes de calcul (CANECO-BT), plans d’implantation',
+  },
+  {
+    code: '03',
+    verbe: 'Coordonner',
+    title: 'Exécution & travaux',
+    risque: 'Dérives budgétaires, retards, non-respect du génie civil',
+    livrable: 'BPU, planning technique, coordination des corps d’état',
+  },
+  {
+    code: '04',
+    verbe: 'Contrôler',
+    title: 'Essais & conformité',
+    risque: 'Refus par le bureau de contrôle, risques sécurité, pannes prématurées',
+    livrable: 'PV d’essais, contrôles de conformité, levée de réserves',
+  },
+  {
+    code: '05',
+    verbe: 'Livrer',
+    title: 'Réception & DOE',
+    risque: 'Dossier incomplet, maintenance impossible, perte de garantie',
+    livrable: 'DOE complet (Plans recollement, essais, PV), réception site',
+  },
+];
+---
+
+<div class="mt-16 grid gap-6" data-reveal>
+  {
+    phases.map((phase) => (
+      <article
+        class="group relative grid grid-cols-1 border border-line bg-surface p-6 transition-all duration-300 hover:border-yellow md:grid-cols-12 md:p-8"
+      >
+        <div class="flex items-start gap-4 md:col-span-3">
+          <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-yellow-ink">{phase.code}</span>
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-steel">{phase.verbe}</p>
+            <h3 class="mt-2 text-[1.125rem] font-semibold leading-snug tracking-[-0.02em]">{phase.title}</h3>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-col gap-4 border-l border-line pl-0 md:mt-0 md:col-span-9 md:pl-8">
+          <dl class="grid gap-4 md:grid-cols-2">
+            <div>
+              <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-steel">Risque maîtrisé</dt>
+              <dd class="mt-1.5 text-[0.9375rem] leading-relaxed text-ink/75">{phase.risque}</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-steel">Livrable produit</dt>
+              <dd class="mt-1.5 text-[0.9375rem] font-medium leading-relaxed text-ink">{phase.livrable}</dd>
+            </div>
+          </dl>
+        </div>
+
+        {/* Filet de surbrillance au survol */}
+        <div class="absolute inset-y-0 left-0 w-1 bg-yellow opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+      </article>
+    ))
+  }
+</div>
+
+<p class="mt-10 max-w-2xl font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-steel">
+  Chaque livrable est versionné, daté et validé par un ingénieur d'études.
+</p>

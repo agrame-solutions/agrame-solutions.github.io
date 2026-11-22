@@ -1,0 +1,21 @@
+node_modules/
+dist/
+.astro/
+.vite/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+coverage/
+_extract_*.txt
+_cv_page_*.png
+extract.py
+render.py
+
+# Artefacts locaux / fichiers personnels — jamais versionnés
+.playwright-mcp/
+*.jfif
+*-raw.jpg
+/*.pdf
