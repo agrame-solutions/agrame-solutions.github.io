@@ -12,7 +12,6 @@ import ProofStrip from '../components/ProofStrip.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import MethodDiagram from '../components/MethodDiagram.astro';
 import Timeline from '../components/Timeline.astro';
-import ContactForm from '../components/ContactForm.astro';
 
 import { withBase } from '../lib/url';
 import { siteConfig } from '../config';
@@ -409,7 +408,20 @@ const normes = ['NF C 15-100', 'Décret IRVE', 'CCS2', 'MCS', 'Marchés publics'
             Un projet, une question, un échange sur l’ingénierie IRVE ? Envoyez un message ci-contre.
             Votre adresse sert uniquement à vous répondre : celle du destinataire n’est pas publiée.
           </p>
-          <ContactForm />
+          <div class="mt-8 border-t border-line pt-6">
+            <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-steel">Écrivez-moi</p>
+            <p class="mt-3 max-w-md text-[0.9375rem] leading-relaxed text-ink/75">
+              Le formulaire est hébergé par FormSubmit : votre message m'arrive directement, sans que
+              mon adresse email soit publiée.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <CtaButton
+                href={`${siteConfig.contact}?subject=Contact%20portfolio%20AGRAME`}
+                label="Envoyer un message"
+                external={true}
+              />
+            </div>
+          </div>
         </div>
 
         <aside class="md:col-span-5 border-t border-line pt-6">
