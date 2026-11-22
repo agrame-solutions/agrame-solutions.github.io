@@ -5,3 +5,4 @@ Une ligne par tâche. Seuil d'alerte : **> 8 fichiers lus** = dérive à corrige
 | Tâche | Fichiers lus | Fichiers écrits | Firecrawl | Note |
 |---|---|---|---|---|
 | 0 — Pré-vol | 3 (brief, V1, V2) | 7 | 0 | Sources PDF déjà extraites au cadrage |
+| 1 — Publication statique | 7 (audit, grille, config, fiches) | 6 | 0 | Build public séparé, 8 pages, 0 lien cassé |
