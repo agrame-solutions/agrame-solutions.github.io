@@ -9,6 +9,11 @@ export default defineConfig({
   site,
   base,
   output: 'static',
+  redirects: {
+    '/projets/mcs-2000-kva': '/projets/zunder-genas-1mw',
+    '/projets/totalenergies-autel-chassieu': '/projets/eve-carplug-chassieu',
+    '/projets/france-travail-la-poste': '/projets/marche-dae-tertiaire-public',
+  },
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],

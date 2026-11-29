@@ -1,5 +1,12 @@
 ---
-import { withBase } from '../../lib/url';
+import { Image } from 'astro:assets';
+
+// Vraies photos de chantier, une image distincte par projet.
+import imgZunder from '../../assets/real/02-station-zunder-vue-ensemble-ombriere-solaire.jpeg';
+import imgUrssaf from '../../assets/real/urssaf-parking.jpg';
+import imgXpo from '../../assets/real/xpo-truck.jpg';
+import imgEve from '../../assets/real/eve-carplug.jpg';
+import imgDae from '../../assets/real/dae-photo.jpg';
 
 interface Props {
   id: string;
@@ -7,52 +14,155 @@ interface Props {
   title: string;
   typologie: string;
   puissance: string;
+  annee: string;
   donneurOrdre?: string;
   metrics: { label: string; value: string }[];
   resume: string;
-  image?: string;
+  visual: string;
+  featured?: boolean;
 }
 
-const { id, client, title, typologie, puissance, donneurOrdre, metrics, resume, image } = Astro.props;
+const {
+  id,
+  client,
+  title,
+  typologie,
+  puissance,
+  annee,
+  donneurOrdre,
+  metrics,
+  resume,
+  featured = false,
+} = Astro.props;
+
+const imageMap: Record<string, any> = {
+  'zunder-genas-1mw': imgZunder,
+  'urssaf-aura-120-pdc': imgUrssaf,
+  'xpo-circontrol-44kw': imgXpo,
+  'eve-carplug-chassieu': imgEve,
+  'marche-dae-tertiaire-public': imgDae,
+};
+
+const projectImage = imageMap[id] ?? imgZunder;
 ---
 
-<article class="group relative flex flex-col border border-line bg-surface p-6 transition-all duration-300 hover:border-yellow md:p-8" data-reveal>
-  <div class="flex items-start justify-between gap-4">
-    <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-yellow-ink">{typologie}</span>
-    <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-steel">{puissance}</span>
+<article
+  class:list={[
+    'group relative flex flex-col border transition-colors duration-300',
+    featured
+      ? 'border-ink bg-ink text-paper md:col-span-2'
+      : 'border-line bg-surface text-ink hover:border-yellow',
+  ]}
+  data-reveal
+>
+  <div
+    class:list={[
+      'relative overflow-hidden border-b',
+      featured ? 'border-paper/15 bg-ink-2' : 'border-line bg-paper',
+    ]}
+  >
+    <div class="aspect-[16/9] w-full overflow-hidden">
+      <Image
+        src={projectImage}
+        alt={`Installation ${title}, ${client}`}
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 1024px) 760px, (min-width: 768px) 50vw, 100vw"
+        format="webp"
+        quality={82}
+        class="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+      />
+    </div>
+
+    <span
+      class:list={[
+        'absolute left-3 top-3 px-3 py-1.5 font-mono text-[9px] font-medium uppercase tracking-[0.16em]',
+        featured ? 'bg-yellow text-ink' : 'bg-ink text-paper',
+      ]}
+    >
+      {typologie}
+    </span>
+    <span
+      class:list={[
+        'absolute bottom-3 right-3 border px-3 py-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em]',
+        featured ? 'border-paper/20 bg-ink text-yellow' : 'border-line bg-paper text-ink',
+      ]}
+    >
+      {puissance}
+    </span>
   </div>
 
-  <h3 class="mt-4 text-[1.25rem] font-bold leading-snug tracking-[-0.02em] text-ink group-hover:text-yellow-ink">
-    {client}
-  </h3>
-  {donneurOrdre && (
-    <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
-      Donneur d'ordre / Cadre : <span class="text-ink">{donneurOrdre}</span>
-    </p>
-  )}
+  <div class="flex flex-1 flex-col p-6 md:p-8">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+      <p
+        class:list={[
+          'font-mono text-[10px] font-medium uppercase tracking-[0.16em]',
+          featured ? 'text-yellow' : 'text-yellow-ink',
+        ]}
+      >
+        {client}
+      </p>
+      <p class:list={['font-mono text-[9px] uppercase tracking-[0.14em]', featured ? 'text-paper/45' : 'text-steel']}>
+        {annee ? annee : 'Projet représentatif'}
+      </p>
+    </div>
 
-  <p class="mt-3 text-[0.9375rem] leading-relaxed text-steel">
-    {resume}
-  </p>
-
-  <dl class="mt-6 grid grid-cols-2 gap-4 border-t border-line/60 pt-4">
-    {metrics.slice(0, 2).map((m) => (
-      <div>
-        <dt class="font-mono text-[9px] uppercase tracking-[0.14em] text-steel">{m.label}</dt>
-        <dd class="mt-1 text-[0.9375rem] font-semibold text-ink">{m.value}</dd>
-      </div>
-    ))}
-  </dl>
-
-  <div class="mt-6 flex items-center justify-between border-t border-line/60 pt-4">
-    <a
-      href={withBase(`/projets/${id}/`)}
-      class="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink group-hover:text-yellow-ink"
+    <h3
+      class:list={[
+        'mt-3 text-[1.25rem] font-bold leading-snug tracking-[-0.025em]',
+        featured ? 'text-paper' : 'text-ink group-hover:text-yellow-ink',
+      ]}
     >
-      <span>Consulter la fiche technique</span>
-      <svg width="14" height="8" viewBox="0 0 16 9" fill="none" aria-hidden="true">
-        <path d="M0 4.5h13.5M10.5 1.5l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" />
-      </svg>
-    </a>
+      {title}
+    </h3>
+
+    {donneurOrdre && (
+      <p class:list={['mt-1.5 font-mono text-[9px] uppercase tracking-[0.12em]', featured ? 'text-paper/45' : 'text-steel']}>
+        Cadre : <span class={featured ? 'text-paper/70' : 'text-ink/70'}>{donneurOrdre}</span>
+      </p>
+    )}
+
+    <p class:list={['mt-4 text-[0.9375rem] leading-relaxed', featured ? 'text-paper/65' : 'text-steel']}>
+      {resume}
+    </p>
+
+    <dl
+      class:list={[
+        'mt-6 grid gap-4 border-t pt-4',
+        metrics.length >= 3 ? 'grid-cols-3' : 'grid-cols-2',
+        featured ? 'border-paper/15' : 'border-line/70',
+      ]}
+    >
+      {metrics.map((metric) => (
+        <div>
+          <dt class:list={['font-mono text-[8px] uppercase tracking-[0.12em]', featured ? 'text-paper/45' : 'text-steel']}>
+            {metric.label}
+          </dt>
+          <dd class:list={['mt-1 text-[0.9375rem] font-semibold tracking-[-0.02em]', featured ? 'text-paper' : 'text-ink']}>
+            {metric.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+
+    <!-- Exigence 6 : liens de détail désactivés, structure conservée pour réactivation. -->
+    <div
+      class:list={[
+        'mt-auto flex items-center justify-between border-t pt-4',
+        featured ? 'border-paper/15' : 'border-line/70',
+      ]}
+    >
+      <span
+        class:list={[
+          'inline-flex cursor-default items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em]',
+          featured ? 'text-paper/60' : 'text-steel',
+        ]}
+      >
+        <span aria-hidden="true" class="inline-block h-1.5 w-1.5 bg-yellow"></span>
+        <span>Aperçu du projet</span>
+      </span>
+      <span class:list={['font-mono text-[9px] uppercase tracking-[0.12em]', featured ? 'text-paper/35' : 'text-steel/60']}>
+        Fiche à venir
+      </span>
+    </div>
   </div>
 </article>

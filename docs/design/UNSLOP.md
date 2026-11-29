@@ -18,6 +18,10 @@ Chaque interdit a un motif de détection. Le job CI `unslop` échoue si un motif
 | 11 | Animation en boucle | `infinite`, `animation-iteration-count: infinite` | Distraction |
 | 12 | Jaune en texte sur papier | `color: var(--yellow)` sur fond `--paper`/`--surface` | Échec AA (1,4:1) |
 
+### Exception 11 · Ambiance animée
+
+Seuls trois décors peuvent boucler : les carrés du header (`.header-field__square`), le fond global (`.ambient-field--site`) et l’orbite du hero (`.ambient-field--hero`). La déclaration doit porter le marqueur `/* unslop-exempt: ambience-header */`, `/* unslop-exempt: ambience-site */` ou `/* unslop-exempt: ambience-hero */` sur la même ligne que `animation`. Conditions : `aria-hidden`, `pointer-events: none`, opacité ≤ 0,30 pour le header et ≤ 0,24 pour le site/hero, mouvement en `translate3d` uniquement, arrêt complet sous `prefers-reduced-motion`. Toute autre boucle reste interdite.
+
 ## Règles sémantiques
 
 - Un `<main>`, un `<header>`, un `<footer>`, un `<nav>` par page.

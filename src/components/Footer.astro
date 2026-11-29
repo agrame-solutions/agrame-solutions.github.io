@@ -1,20 +1,37 @@
-﻿---
+---
 import { withBase } from '../lib/url';
 import { siteConfig } from '../config';
 
 const year = new Date().getFullYear();
+
+const nav = [
+  { href: withBase('/#piliers'), label: 'Piliers' },
+  { href: withBase('/#expertise'), label: 'Expertise' },
+  { href: withBase('/#methode'), label: 'Méthode' },
+  { href: withBase('/#realisations'), label: 'Réalisations' },
+  { href: withBase('/#parcours'), label: 'Parcours' },
+  { href: withBase('/#contact'), label: 'Contact' },
+];
 ---
 
 <footer class="border-t border-paper/15 bg-ink text-paper">
   <div class="container-page py-14 md:py-16">
     <div class="grid gap-10 md:grid-cols-12">
       <div class="md:col-span-5">
-        <p class="flex items-baseline gap-2">
-          <span class="text-[15px] font-extrabold tracking-[-0.045em]">AGRAME</span>
-          <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-paper/60">Solutions</span>
+        <p class="flex items-center gap-2.5">
+          <span aria-hidden="true" class="flex h-6 w-6 items-center justify-center bg-yellow text-ink">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+              <path d="M4 20 12 4l8 16M7.5 14h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" />
+            </svg>
+          </span>
+          <span class="flex items-baseline gap-2">
+            <span class="text-[15px] font-extrabold tracking-[-0.045em]">AGRAME</span>
+            <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-paper/60">Solutions</span>
+          </span>
         </p>
         <p class="mt-4 max-w-xs text-[0.9375rem] leading-relaxed text-paper/65">
-          Ingénierie d'infrastructures de recharge pour véhicules électriques, CFO / CFA & réseaux.
+          Ingénierie, management, réalisation et innovation pour les infrastructures de recharge
+          électrique, le CFO / CFA et les réseaux.
         </p>
         <p class="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-paper/60">
           {siteConfig.location}
@@ -24,27 +41,52 @@ const year = new Date().getFullYear();
       <nav aria-label="Liens de pied de page" class="md:col-span-4">
         <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-paper/60">Navigation</p>
         <ul class="mt-4 grid grid-cols-2 gap-2 font-mono text-[11px] uppercase tracking-[0.12em]">
-          <li><a class="link-underline text-paper/70 hover:text-paper" href="#expertise">Expertise</a></li>
-          <li><a class="link-underline text-paper/70 hover:text-paper" href="#chaine-de-valeur">Chaîne de valeur</a></li>
-          <li><a class="link-underline text-paper/70 hover:text-paper" href="#realisations">Projets & Références</a></li>
-          <li><a class="link-underline text-paper/70 hover:text-paper" href="#parcours">Parcours</a></li>
-          <li><a class="link-underline text-paper/70 hover:text-paper" href="#contact">Contact</a></li>
+          {
+            nav.map((link) => (
+              <li>
+                <a class="link-underline text-paper/70 hover:text-paper" href={link.href}>
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
         </ul>
       </nav>
 
       <div class="md:col-span-3">
-        <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-paper/60">Contact & Liens</p>
+        <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-paper/60">Contact & liens</p>
         <ul class="mt-4 space-y-2 font-mono text-[11px] tracking-[0.06em]">
-          <li><a class="link-underline text-paper/70 hover:text-paper" href={withBase('/#contact')}>Formulaire de contact</a></li>
-          <li><a class="link-underline text-paper/70 hover:text-paper" href={siteConfig.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
-          <li><a class="link-underline text-paper/70 hover:text-paper" href={withBase(siteConfig.cv)} download>CV (PDF)</a></li>
+          <li>
+            <a class="link-underline text-paper/70 hover:text-paper" href={withBase('/#contact')}>
+              Formulaire de contact
+            </a>
+          </li>
+          <li>
+            <a class="link-underline text-paper/70 hover:text-paper" href={siteConfig.linkedin} rel="noopener" target="_blank">
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <a class="link-underline text-paper/70 hover:text-paper" href={withBase(siteConfig.cv)} download>
+              CV (PDF)
+            </a>
+          </li>
+          <li>
+            <a class="link-underline text-paper/70 hover:text-paper" href={withBase(siteConfig.dossier)} download>
+              Dossier technique (PDF)
+            </a>
+          </li>
         </ul>
       </div>
     </div>
 
     <div class="mt-12 flex flex-col gap-3 border-t border-paper/15 pt-6 font-mono text-[10px] uppercase tracking-[0.14em] text-paper/60 md:flex-row md:items-center md:justify-between">
       <p>© {year} {siteConfig.owner}</p>
-      <p><a class="link-underline hover:text-paper/70" href={withBase('/mentions-legales/')}>Mentions légales</a></p>
+      <p class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span>Lyon · Auvergne-Rhône-Alpes</span>
+        <a class="link-underline hover:text-paper/70" href={withBase('/mentions-legales/')}>Mentions légales</a>
+      </p>
     </div>
   </div>
 </footer>
+

@@ -1,81 +1,115 @@
 ---
+import Icon from './Icon.astro';
+
 /**
- * Séquenceur d'Ingénierie — Chaîne de valeur IRVE.
- * Une navigation immersive qui expose l'Action, le Risque maîtrisé et le Livrable.
+ * Processus IRVE en huit étapes — de l'expression du besoin à l'exploitation.
+ * Chaque étape affiche sa phase, son livrable et l'icône correspondante.
  */
 const phases = [
   {
     code: '01',
-    verbe: 'Analyser',
-    title: 'Visite technique',
-    risque: 'Erreurs de relevé, contraintes oubliées, viabilisation impossible',
-    livrable: 'CRVT (Compte-rendu de visite technique) + relevé terrain',
+    phase: 'Cadrage',
+    title: 'Expression du besoin',
+    icon: 'chat' as const,
+    description:
+      'Analyse des besoins du client, définition des objectifs et identification des contraintes du projet.',
+    livrable: 'Brief projet, objectifs, contraintes',
   },
   {
     code: '02',
-    verbe: 'Étudier',
-    title: 'Conception & dimensionnement',
-    risque: 'Sélectivité défaillante, sections inadaptées, non-conformité NFC 15-100',
-    livrable: 'Schémas unifilaires, notes de calcul (CANECO-BT), plans d’implantation',
+    phase: 'Diagnostic',
+    title: 'Visite technique et diagnostic',
+    icon: 'pin' as const,
+    description:
+      'Déplacement sur site, analyse de l’existant, relevés techniques et identification des contraintes d’installation.',
+    livrable: 'Compte-rendu de visite, relevés',
   },
   {
     code: '03',
-    verbe: 'Coordonner',
-    title: 'Exécution & travaux',
-    risque: 'Dérives budgétaires, retards, non-respect du génie civil',
-    livrable: 'BPU, planning technique, coordination des corps d’état',
+    phase: 'Conception',
+    title: 'Études et dimensionnement',
+    icon: 'ruler' as const,
+    description:
+      'Conception technique, notes de calcul, dimensionnement électrique, plans et définition des solutions adaptées.',
+    livrable: 'Notes de calcul, plans, schémas',
   },
   {
     code: '04',
-    verbe: 'Contrôler',
-    title: 'Essais & conformité',
-    risque: 'Refus par le bureau de contrôle, risques sécurité, pannes prématurées',
-    livrable: 'PV d’essais, contrôles de conformité, levée de réserves',
+    phase: 'Chiffrage',
+    title: 'Chiffrage et proposition commerciale',
+    icon: 'calculator' as const,
+    description:
+      'Évaluation des coûts, consultation des fournisseurs et sous-traitants, établissement des devis et validation financière.',
+    livrable: 'Devis, BPU, proposition',
   },
   {
     code: '05',
-    verbe: 'Livrer',
-    title: 'Réception & DOE',
-    risque: 'Dossier incomplet, maintenance impossible, perte de garantie',
-    livrable: 'DOE complet (Plans recollement, essais, PV), réception site',
+    phase: 'Préparation',
+    title: 'Préparation et planification du chantier',
+    icon: 'calendar' as const,
+    description:
+      'Préparation des dossiers d’exécution, commandes de matériel, coordination des intervenants et planification des travaux.',
+    livrable: 'Dossiers d’exécution, planning',
+  },
+  {
+    code: '06',
+    phase: 'Exécution',
+    title: 'Exécution et pilotage des travaux',
+    icon: 'wrench' as const,
+    description:
+      'Coordination des équipes et des sous-traitants, suivi de chantier, contrôle de la conformité et respect des délais.',
+    livrable: 'Suivi de chantier, comptes-rendus',
+  },
+  {
+    code: '07',
+    phase: 'Réception',
+    title: 'Contrôles, mise en service et réception',
+    icon: 'check' as const,
+    description:
+      'Passage du bureau de contrôle, démarches CONSUEL lorsque nécessaire, essais, mise en service, constitution du DOE et réception.',
+    livrable: 'PV d’essais, DOE, réception',
+  },
+  {
+    code: '08',
+    phase: 'Exploitation',
+    title: 'Suivi, maintenance et supervision',
+    icon: 'activity' as const,
+    description:
+      'Suivi après-vente, maintenance préventive et corrective, supervision des bornes, suivi des incidents et accompagnement du client.',
+    livrable: 'Contrat de maintenance, supervision',
   },
 ];
 ---
 
-<div class="mt-16 grid gap-6" data-reveal>
+<ol class="mt-14 grid gap-x-8 gap-y-10 md:grid-cols-2 xl:grid-cols-4">
   {
     phases.map((phase) => (
-      <article
-        class="group relative grid grid-cols-1 border border-line bg-surface p-6 transition-all duration-300 hover:border-yellow md:grid-cols-12 md:p-8"
-      >
-        <div class="flex items-start gap-4 md:col-span-3">
-          <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-yellow-ink">{phase.code}</span>
-          <div>
-            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-steel">{phase.verbe}</p>
-            <h3 class="mt-2 text-[1.125rem] font-semibold leading-snug tracking-[-0.02em]">{phase.title}</h3>
-          </div>
+      <li class="group relative border-t border-line pt-6" data-reveal>
+        <span
+          aria-hidden="true"
+          class="absolute -top-[4px] left-0 h-[7px] w-[7px] bg-line transition-colors duration-200 group-hover:bg-yellow"
+        />
+        <div class="flex items-start justify-between gap-4">
+          <span class="flex h-10 w-10 items-center justify-center border border-line bg-paper text-ink transition-colors duration-200 group-hover:border-ink group-hover:bg-yellow">
+            <Icon name={phase.icon} size={19} />
+          </span>
+          <span class="font-mono text-[11px] tracking-[0.18em] text-steel">{phase.code}</span>
         </div>
 
-        <div class="mt-6 flex flex-col gap-4 border-l border-line pl-0 md:mt-0 md:col-span-9 md:pl-8">
-          <dl class="grid gap-4 md:grid-cols-2">
-            <div>
-              <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-steel">Risque maîtrisé</dt>
-              <dd class="mt-1.5 text-[0.9375rem] leading-relaxed text-ink/75">{phase.risque}</dd>
-            </div>
-            <div>
-              <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-steel">Livrable produit</dt>
-              <dd class="mt-1.5 text-[0.9375rem] font-medium leading-relaxed text-ink">{phase.livrable}</dd>
-            </div>
-          </dl>
-        </div>
+        <p class="mt-5 font-mono text-[9px] uppercase tracking-[0.18em] text-yellow-ink">{phase.phase}</p>
+        <h3 class="mt-2 text-[1rem] font-semibold leading-snug tracking-[-0.02em]">{phase.title}</h3>
+        <p class="mt-3 text-[0.875rem] leading-relaxed text-steel">{phase.description}</p>
 
-        {/* Filet de surbrillance au survol */}
-        <div class="absolute inset-y-0 left-0 w-1 bg-yellow opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
-      </article>
+        <p class="mt-5 border-t border-line/70 pt-3 font-mono text-[9px] uppercase leading-relaxed tracking-[0.12em] text-ink/55">
+          <span class="text-steel">Livrable —</span> {phase.livrable}
+        </p>
+      </li>
     ))
   }
-</div>
+</ol>
 
-<p class="mt-10 max-w-2xl font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-steel">
-  Chaque livrable est versionné, daté et validé par un ingénieur d'études.
+<p class="mt-12 max-w-2xl border-l-2 border-yellow pl-4 font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-steel">
+  Chaque phase produit un livrable daté et vérifiable. La validation de l’étape précédente conditionne
+  le passage à la suivante.
 </p>
+

@@ -1,40 +1,49 @@
 ---
-title: 'Recharge poids lourds & supervision'
+title: 'Recharge de flotte — site de Mions'
 client: 'XPO Logistics'
 annee: '2025'
 puissance: '4 × 44 kW'
 typologie: 'Logistique / flotte'
-resume: 'Mise en service et reprise de supervision de 4 bornes Circontrol 44 kW avec armoire IRVE dédiée, point de livraison et génie civil.'
-ordre: 4
+resume: 'Études, dimensionnement, suivi des travaux, coordination des interventions et mise en service du site logistique de Mions.'
+ordre: 3
 metrics:
   - { label: 'Bornes', value: '4 × 44 kW' }
-  - { label: 'Armoire', value: 'Dédiée' }
-  - { label: 'Périmètre', value: 'MES + supervision' }
+  - { label: 'Site', value: 'Mions' }
+  - { label: 'Périmètre', value: 'Études · travaux · MES' }
 ---
 
 ## Contexte
 
-XPO Logistics électrifie sa flotte de poids lourds sur un site logistique. Quatre bornes **Circontrol 44 kW** sont installées avec une armoire IRVE dédiée, un point de livraison et les travaux de génie civil associés.
+XPO Logistics électrifie sa flotte de poids lourds sur plusieurs sites logistiques. Le site de **Mions**
+associe quatre points de charge **Circontrol 44 kW**, une armoire IRVE dédiée, un point de livraison et
+les travaux de génie civil nécessaires.
 
-La mission porte sur la **mise en service** et la **reprise de la supervision** de l'installation.
+## Mon intervention
 
-## Enjeux techniques
+- Études techniques et dimensionnement des installations.
+- Suivi des travaux et coordination des interventions.
+- Participation à la mise en service du site de Mions.
+- Reprise et paramétrage de la supervision.
+
+## Enjeux maîtrisés
 
 - **Armoire IRVE dédiée** : protections, comptage, organes de coupure et de sectionnement.
-- **Point de livraison** : coordination avec le gestionnaire de réseau et vérification de la puissance disponible.
-- **Génie civil** : massifs, fourreaux, cheminements en site logistique en exploitation.
-- **Supervision** : remontée des états, des défauts et des consommations vers le système de l'exploitant.
-- **Usage poids lourds** : cycles de charge longs, contraintes de rotation de flotte.
+- **Point de livraison** : vérification de la puissance disponible et coordination avec le gestionnaire
+  de réseau.
+- **Génie civil** : massifs, fourreaux et cheminements en site logistique en exploitation.
+- **Supervision** : remontée des états, des défauts et des consommations vers le système de l’exploitant.
+- **Usage poids lourds** : cycles de charge longs et contraintes de rotation de flotte.
 
-## Livrables
+## Résultat
 
-- Mise en service des 4 points de charge.
-- Reprise et paramétrage de la supervision.
-- Procès-verbaux d'essais et documentation d'exploitation.
-- Accompagnement à la levée des réserves.
+Une installation opérationnelle et supervisée, exploitable par l’équipe logistique sans intervention
+technique quotidienne.
 
-## Résultats
+> Sur une flotte, la valeur n’est pas dans la borne : elle est dans la **certitude que la charge a eu
+> lieu**.
 
-Une installation opérationnelle et supervisée, exploitable par l'équipe logistique sans intervention technique quotidienne.
+## Confidentialité
 
-> Sur une flotte, la valeur n'est pas dans la borne : elle est dans la **certitude que la charge a eu lieu**.
+Aucun montant, plan d’exécution ou donnée contractuelle n’est publié. Le projet a été réalisé dans un
+cadre salarié et n’appartient pas à AGRAME ZAKARIYA.
+

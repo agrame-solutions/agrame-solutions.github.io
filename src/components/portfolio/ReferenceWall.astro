@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+
+import totalenergies from '../../assets/logos/totalenergies-tile.png';
+import zunder from '../../assets/logos/zunder-tile.png';
+import engie from '../../assets/logos/engie-tile.png';
+import greenyellow from '../../assets/logos/greenyellow-tile.png';
+import driveco from '../../assets/logos/driveco-tile.png';
+import bump from '../../assets/logos/bump-official-tile.png';
+import powerdot from '../../assets/logos/powerdot-tile.png';
+import xpo from '../../assets/logos/xpo-tile.png';
+import adl from '../../assets/logos/adl-tile.png';
+import urssaf from '../../assets/logos/urssaf-tile.png';
+import evbox from '../../assets/logos/evbox-tile.png';
+import carplug from '../../assets/logos/carplug-tile.png';
+
+/**
+ * Mur de références : logos officiels normalisés sur tuiles 480 × 180.
+ * Les acteurs listés ne sont pas nécessairement des clients directs.
+ */
+const logos = [
+  { name: 'TotalEnergies', src: totalenergies },
+  { name: 'Zunder', src: zunder },
+  { name: 'ENGIE', src: engie },
+  { name: 'GreenYellow', src: greenyellow },
+  { name: 'Driveco', src: driveco },
+  { name: 'Bump', src: bump },
+  { name: 'XPO Logistics', src: xpo },
+  { name: 'Aéroports de Lyon', src: adl },
+  { name: 'URSSAF', src: urssaf },
+  { name: 'EVBox', src: evbox },
+  { name: 'Carplug', src: carplug },
+  { name: 'Powerdot', src: powerdot },
+];
+---
+
+<div class="mt-16 border-t-2 border-ink pt-8 md:mt-20">
+  <div class="flex flex-wrap items-baseline justify-between gap-3">
+    <h3 class="text-[1.25rem] font-semibold tracking-[-0.03em]">Clients, opérateurs & partenaires</h3>
+    <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-steel">Références / 12</p>
+  </div>
+
+  <p class="mt-3 max-w-2xl text-[0.9375rem] leading-relaxed text-steel">
+    Des acteurs rencontrés sur des projets de mobilité électrique. Ils peuvent être donneurs d’ordre,
+    opérateurs ou partenaires, sans être nécessairement des clients directs d’AGRAME ZAKARIYA.
+  </p>
+
+  <ul class="mt-8 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-3 lg:grid-cols-4">
+    {
+      logos.map((logo) => (
+        <li class="group flex h-[110px] items-center justify-center bg-white px-4 sm:h-[130px] sm:px-5 lg:h-[150px]">
+          <Image
+            src={logo.src}
+            alt={logo.name}
+            widths={[240, 480]}
+            sizes="(min-width: 1024px) 280px, (min-width: 640px) 30vw, 45vw"
+            format="webp"
+            quality={90}
+            class="h-full w-full object-contain opacity-75 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
+          />
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="mt-4 max-w-3xl font-mono text-[9px] uppercase leading-relaxed tracking-[0.1em] text-steel">
+    Logos utilisés à titre de référence. Les marques appartiennent à leurs propriétaires respectifs.
+  </p>
+</div>

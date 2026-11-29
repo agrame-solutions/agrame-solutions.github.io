@@ -1,0 +1,115 @@
+---
+import Icon from './Icon.astro';
+
+/**
+ * Les quatre piliers — matrice de positionnement.
+ * Chaque pilier est une porte d'entrée vers la section détaillée correspondante.
+ */
+const pillars = [
+  {
+    index: '01',
+    title: 'Ingénierie',
+    tagline: 'Concevoir juste.',
+    icon: 'bolt' as const,
+    description:
+      'Des hypothèses explicites et des livrables opposables, du premier relevé au dossier d’exécution.',
+    items: [
+      'Études électriques & notes de calcul',
+      'Dimensionnement IRVE AC / DC',
+      'CFO / CFA & photovoltaïque',
+      'Plans, EXE & dossiers techniques',
+    ],
+    href: '#expertise',
+  },
+  {
+    index: '02',
+    title: 'Management',
+    tagline: 'Piloter de bout en bout.',
+    icon: 'route' as const,
+    description:
+      'Le projet, le budget, les délais et les interlocuteurs réunis sous une même responsabilité.',
+    items: [
+      'Gestion d’affaires de bout en bout',
+      'Budgets, coûts & rentabilité',
+      'Projets menés en parallèle',
+      'Clients, fournisseurs & commandes',
+    ],
+    href: '#expertise',
+  },
+  {
+    index: '03',
+    title: 'Réalisation',
+    tagline: 'Tenir le terrain.',
+    icon: 'helmet' as const,
+    description:
+      'Des équipes coordonnées, un chantier maîtrisé et une installation réceptionnée, prête à exploiter.',
+    items: [
+      'Préparation & planification',
+      'Pilotage des travaux & sous-traitants',
+      'Qualité, essais & mise en service',
+      'DOE, réception & maintenance',
+    ],
+    href: '#methode',
+  },
+  {
+    index: '04',
+    title: 'Innovation',
+    tagline: 'Outiller le métier.',
+    icon: 'chip' as const,
+    description:
+      'L’IA et l’automatisation au service de la fiabilité et du temps d’ingénierie, pas du gadget.',
+    items: [
+      'IA appliquée à l’ingénierie',
+      'Automatisation & Python',
+      'Agents IA & workflows',
+      'Harness Engineering',
+    ],
+    href: '#outils',
+  },
+];
+---
+
+<ol class="mt-12 grid border-t-2 border-ink lg:grid-cols-4">
+  {
+    pillars.map((pillar) => (
+      <li class="group relative border-b border-line lg:border-b-0 lg:border-r lg:last:border-r-0">
+        <span
+          aria-hidden="true"
+          class="absolute inset-x-0 top-0 z-10 h-0.5 origin-left scale-x-0 bg-yellow transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-within:scale-x-100"
+        />
+        <article class="flex h-full flex-col p-6 transition-colors duration-300 group-hover:bg-surface group-focus-within:bg-surface md:p-7">
+          <div class="flex items-start justify-between gap-4">
+            <span class="flex h-11 w-11 items-center justify-center bg-yellow text-ink">
+              <Icon name={pillar.icon} size={22} />
+            </span>
+            <span aria-hidden="true" class="ghost-number text-[3.25rem] leading-none">{pillar.index}</span>
+          </div>
+
+          <h3 class="mt-8 text-[1.0625rem] font-extrabold uppercase tracking-[0.06em]">
+            <a href={pillar.href} class="after:absolute after:inset-0 after:content-['']">
+              {pillar.title}
+            </a>
+          </h3>
+          <p class="mt-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-yellow-ink">{pillar.tagline}</p>
+
+          <p class="mt-4 text-[0.875rem] leading-relaxed text-steel">{pillar.description}</p>
+
+          <ul class="mt-5 space-y-1.5">
+            {pillar.items.map((item) => (
+              <li class="flex gap-2.5 text-[0.8125rem] leading-snug text-ink/70">
+                <span aria-hidden="true" class="mt-[0.5em] block h-1 w-1 shrink-0 bg-yellow-ink" />
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          <p class="mt-auto flex items-center gap-2 pt-7 font-mono text-[10px] uppercase tracking-[0.16em] text-ink/55 transition-colors group-hover:text-ink">
+            Explorer
+            <Icon name="arrow" size={14} class="transition-transform duration-200 group-hover:translate-x-1" />
+          </p>
+        </article>
+      </li>
+    ))
+  }
+</ol>
+

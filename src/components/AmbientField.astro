@@ -1,0 +1,53 @@
+---
+interface Props {
+  variant?: 'site' | 'hero';
+}
+
+const { variant = 'site' } = Astro.props;
+
+const siteSquares = [
+  { size: 5, x: '4vw', y: '12vh', dx: '72px', dy: '-48px', rotate: '120deg', duration: 15, delay: -6, tone: 'var(--color-yellow)', alpha: '0.13' },
+  { size: 3, x: '13vw', y: '68vh', dx: '-58px', dy: '42px', rotate: '-90deg', duration: 12, delay: -19, tone: 'var(--color-steel)', alpha: '0.12' },
+  { size: 7, x: '22vw', y: '28vh', dx: '84px', dy: '56px', rotate: '180deg', duration: 19, delay: -31, tone: 'var(--color-ink)', alpha: '0.08' },
+  { size: 4, x: '31vw', y: '82vh', dx: '-46px', dy: '-66px', rotate: '-140deg', duration: 14, delay: -12, tone: 'var(--color-yellow)', alpha: '0.12' },
+  { size: 6, x: '40vw', y: '16vh', dx: '66px', dy: '46px', rotate: '90deg', duration: 21, delay: -44, tone: 'var(--color-steel)', alpha: '0.10' },
+  { size: 3, x: '49vw', y: '58vh', dx: '-44px', dy: '52px', rotate: '-180deg', duration: 11, delay: -4, tone: 'var(--color-yellow)', alpha: '0.14' },
+  { size: 8, x: '58vw', y: '34vh', dx: '92px', dy: '-38px', rotate: '150deg', duration: 20, delay: -27, tone: 'var(--color-ink)', alpha: '0.07' },
+  { size: 5, x: '67vw', y: '76vh', dx: '-62px', dy: '-52px', rotate: '-120deg', duration: 16, delay: -38, tone: 'var(--color-yellow)', alpha: '0.12' },
+  { size: 4, x: '76vw', y: '22vh', dx: '52px', dy: '70px', rotate: '180deg', duration: 17, delay: -16, tone: 'var(--color-steel)', alpha: '0.11' },
+  { size: 7, x: '85vw', y: '64vh', dx: '-80px', dy: '44px', rotate: '-90deg', duration: 13, delay: -23, tone: 'var(--color-yellow)', alpha: '0.10' },
+  { size: 3, x: '94vw', y: '44vh', dx: '46px', dy: '-58px', rotate: '140deg', duration: 12, delay: -9, tone: 'var(--color-ink)', alpha: '0.08' },
+  { size: 6, x: '8vw', y: '92vh', dx: '60px', dy: '-40px', rotate: '-150deg', duration: 18, delay: -35, tone: 'var(--color-steel)', alpha: '0.09' },
+  { size: 4, x: '27vw', y: '8vh', dx: '-50px', dy: '46px', rotate: '90deg', duration: 11, delay: -2, tone: 'var(--color-yellow)', alpha: '0.13' },
+  { size: 5, x: '54vw', y: '94vh', dx: '76px', dy: '-60px', rotate: '120deg', duration: 22, delay: -51, tone: 'var(--color-yellow)', alpha: '0.09' },
+  { size: 3, x: '72vw', y: '6vh', dx: '-42px', dy: '56px', rotate: '-180deg', duration: 14, delay: -29, tone: 'var(--color-steel)', alpha: '0.12' },
+  { size: 6, x: '90vw', y: '88vh', dx: '56px', dy: '-70px', rotate: '180deg', duration: 16, delay: -41, tone: 'var(--color-ink)', alpha: '0.07' },
+];
+
+const heroSquares = [
+  { size: 10, x: '6%', y: '8%', dx: '108px', dy: '-76px', rotate: '180deg', duration: 12, delay: -3, tone: 'var(--color-yellow)', alpha: '0.22' },
+  { size: 5, x: '18%', y: '82%', dx: '-84px', dy: '60px', rotate: '-120deg', duration: 10, delay: -11, tone: 'var(--color-steel)', alpha: '0.18' },
+  { size: 7, x: '31%', y: '18%', dx: '96px', dy: '88px', rotate: '150deg', duration: 14, delay: -17, tone: 'var(--color-ink)', alpha: '0.10' },
+  { size: 4, x: '44%', y: '68%', dx: '-72px', dy: '-64px', rotate: '-180deg', duration: 8, delay: -6, tone: 'var(--color-yellow)', alpha: '0.22' },
+  { size: 12, x: '58%', y: '10%', dx: '124px', dy: '52px', rotate: '90deg', duration: 16, delay: -24, tone: 'var(--color-yellow)', alpha: '0.14' },
+  { size: 6, x: '70%', y: '58%', dx: '-100px', dy: '76px', rotate: '-90deg', duration: 11, delay: -14, tone: 'var(--color-steel)', alpha: '0.16' },
+  { size: 8, x: '82%', y: '26%', dx: '88px', dy: '-92px', rotate: '180deg', duration: 13, delay: -9, tone: 'var(--color-ink)', alpha: '0.09' },
+  { size: 3, x: '92%', y: '78%', dx: '-56px', dy: '-48px', rotate: '-150deg', duration: 9, delay: -2, tone: 'var(--color-yellow)', alpha: '0.24' },
+  { size: 9, x: '12%', y: '48%', dx: '76px', dy: '72px', rotate: '120deg', duration: 15, delay: -21, tone: 'var(--color-steel)', alpha: '0.12' },
+  { size: 5, x: '64%', y: '90%', dx: '60px', dy: '-80px', rotate: '-120deg', duration: 10, delay: -16, tone: 'var(--color-yellow)', alpha: '0.20' },
+];
+
+const squares = variant === 'hero' ? heroSquares : siteSquares;
+const className = variant === 'hero' ? 'ambient-field ambient-field--hero' : 'ambient-field ambient-field--site';
+---
+
+<div class={className} aria-hidden="true">
+  {
+    squares.map((square) => (
+      <span
+        class="ambient-field__square"
+        style={`--size:${square.size}px;--x:${square.x};--y:${square.y};--dx:${square.dx};--dy:${square.dy};--rotate:${square.rotate};--duration:${square.duration}s;--delay:${square.delay}s;--tone:${square.tone};--alpha:${square.alpha};`}
+      />
+    ))
+  }
+</div>

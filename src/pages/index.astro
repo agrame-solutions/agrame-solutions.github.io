@@ -1,5 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 
 import PortfolioGrid from '../components/portfolio/PortfolioGrid.astro';
@@ -9,238 +8,392 @@ import Footer from '../components/Footer.astro';
 import Section from '../components/Section.astro';
 import CtaButton from '../components/CtaButton.astro';
 import ProofStrip from '../components/ProofStrip.astro';
-import ServiceCard from '../components/ServiceCard.astro';
+import PillarGrid from '../components/PillarGrid.astro';
 import MethodDiagram from '../components/MethodDiagram.astro';
 import Timeline from '../components/Timeline.astro';
+import Icon from '../components/Icon.astro';
+import AmbientField from '../components/AmbientField.astro';
 
 import { withBase } from '../lib/url';
 import { siteConfig } from '../config';
-import portrait from '../assets/portrait-modern.jpg';
+import portraitPrincipale from '../assets/photo-principale-cutout.png';
 
-const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
-
-const title = 'AGRAME Solutions — Ingénierie IRVE, études électriques & CFO/CFA';
+const title = 'AGRAME ZAKARIYA — Ingénierie, management, réalisation & innovation IRVE';
 const description =
-  "Études d'exécution, notes de calcul, visites techniques et chiffrage d'infrastructures de recharge AC/DC jusqu'à 1 MW. Basé en Auvergne-Rhône-Alpes.";
+  "Ingénierie électrique et pilotage de projets IRVE AC/DC : études, dimensionnement, chiffrage, travaux, mise en service, maintenance et supervision. Lyon · Auvergne-Rhône-Alpes.";
 
-const services = [
+const expertises = [
   {
-    index: '01',
-    title: 'Dimensionnement & notes de calcul',
-    description: 'Chaque hypothèse est écrite, chaque résultat est reproductible et opposable.',
+    index: 'A',
+    icon: 'bolt' as const,
+    title: 'Ingénierie & conception',
+    description: 'Des hypothèses explicites, des livrables opposables, du relevé au dossier d’exécution.',
     items: [
-      'Bilan de puissance et sélectivité',
-      'Notes de calcul CANECO-BT',
-      'Chutes de tension, sections, protections',
-      'Coordination des protections HT / BT',
+      'Études électriques & notes de calcul',
+      'Dimensionnement des installations',
+      'IRVE AC / DC, de 3,7 kW à 1 MW',
+      'CFO / CFA & réseaux BT',
+      'Photovoltaïque & infrastructures énergétiques',
+      'Visites techniques & diagnostics',
+      'Plans, schémas & dossiers d’exécution',
+      'Architecture électrique',
     ],
   },
   {
-    index: '02',
-    title: 'Conception & plans',
-    description: 'Des livrables directement exploitables par l’installateur et le bureau de contrôle.',
+    index: 'B',
+    icon: 'route' as const,
+    title: 'Gestion d’affaires & pilotage',
+    description: 'Le projet, le budget, les délais et les interlocuteurs réunis sous une même responsabilité.',
     items: [
-      'APS, APD, EXE',
-      'Schémas unifilaires et de principe',
-      'Plans d’implantation et de cheminement',
-      'Contraintes de génie civil intégrées',
+      'Analyse du besoin & des contraintes',
+      'Propositions techniques & financières',
+      'Chiffrage & suivi budgétaire',
+      'Coûts, marges & rentabilité',
+      'Projets menés en parallèle',
+      'Commandes & approvisionnements',
+      'Relations clients & fournisseurs',
+      'Réception, facturation & clôture',
     ],
   },
   {
-    index: '03',
-    title: 'Visites techniques & CRVT',
-    description: 'Le terrain décide. Le relevé est la première pièce du dossier.',
+    index: 'C',
+    icon: 'helmet' as const,
+    title: 'Exécution & exploitation',
+    description: 'Des équipes coordonnées, un chantier maîtrisé, une installation réceptionnée et exploitable.',
     items: [
-      'CRVT approfondis et relevés de site',
-      'Diagnostic de stations hors service',
-      'Remise en exploitation et levée de réserves',
-      'Contrôle de conformité avant réception',
-    ],
-  },
-  {
-    index: '04',
-    title: 'Chiffrage & appels d’offres',
-    description: 'Du bordereau à la facture, avec la même traçabilité.',
-    items: [
-      'BPU, DQE et chiffrage détaillé',
-      'Marchés publics (DAE Lot 3) et privés',
-      'Analyse de consultation et variantes',
-      'Suivi budgétaire de l’avant-vente à la facturation',
+      'Préparation & planification',
+      'Organisation des moyens',
+      'Pilotage & suivi des travaux',
+      'Coordination des sous-traitants',
+      'Qualité & conformité',
+      'Essais & mise en service',
+      'DOE & réception',
+      'Maintenance & supervision',
     ],
   },
 ];
 
-const partners = [
+const sousTraitance = [
+  'Consultation et sélection des entreprises',
+  'Organisation et coordination des interventions',
+  'Suivi de la qualité et du respect des délais',
+  'Contrôle de l’avancement des travaux',
+  'Interface entre équipes internes, sous-traitants et clients',
+];
+
+const formation = [
   {
-    label: 'Bureaux d’études',
-    title: 'Absorber la charge de pics',
-    text: 'Un renfort sur les phases EXE, notes de calcul ou chiffrage, avec vos trames et vos standards. Le livrable revient prêt à signer.',
+    year: '2025',
+    title: 'Master 2 EEEA (T3I)',
+    school: 'Université Jean Monnet / IUT de Roanne',
+    period: '2024-2025',
+    detail: 'Électronique, énergie électrique, automatique. Mention Très Bien.',
+    major: true,
   },
   {
-    label: 'Installateurs IRVE',
-    title: 'Sécuriser l’avant-chantier',
-    text: 'Étude d’exécution, plans conformes et dossier de réception. Moins d’allers-retours avec le bureau de contrôle, moins d’arrêts de chantier.',
+    year: '2023',
+    title: 'Master 1 EEEA',
+    school: 'Université Jean Monnet / IUT de Roanne',
+    period: '2022-2023',
+    detail: 'Électronique, énergie électrique, automatique. Mention Très Bien.',
+    major: true,
   },
   {
-    label: 'Maîtrise d’œuvre',
-    title: 'Tenir le planning technique',
-    text: 'Visites techniques, avis sur variantes et contrôle de conformité. Un regard d’ingénieur d’études qui connaît aussi la pose.',
+    year: '2020',
+    title: 'Diplôme d’ingénieur d’État en Génie Électrique',
+    school: 'ENSAM Casablanca',
+    period: '2017-2020',
+    detail: 'Formation généraliste : machines, réseaux, automatismes et projets industriels.',
+    major: false,
+  },
+  {
+    year: '2017',
+    title: 'DUT Génie Électrique',
+    school: 'EST Agadir',
+    period: '2015-2017',
+    detail: 'Socle technique en électrotechnique, automatismes et installations industrielles.',
+    major: false,
   },
 ];
 
-const parcours = [
+const experience = [
   {
     period: 'Avril 2024 — aujourd’hui',
     role: 'Ingénieur d’études-développement & responsable maintenance',
     place: 'SOGETREL · Rhône-Alpes',
     detail:
-      'Stage, puis alternance, puis CDI. Études d’exécution, appels d’offres, chiffrage et maintenance sur l’ensemble de la région.',
+      'Stage, puis alternance, puis CDI depuis septembre 2025. Études d’exécution, appels d’offres, chiffrage, maintenance et supervision sur l’ensemble de la région.',
   },
   {
-    period: '2022 — 2025',
-    role: 'Master EEEA (T3I) — Major de promotion, mention Très Bien',
-    place: 'Université Jean Monnet / IUT de Roanne',
-    detail: 'Électronique, énergie électrique, automatique. Deux années classé premier de promotion.',
-  },
-  {
-    period: '2017 — 2020',
-    role: 'Diplôme d’ingénieur d’État — Génie électrique',
-    place: 'ENSAM Casablanca',
-    detail: 'Formation généraliste en génie électrique : machines, réseaux, automatismes, projets industriels.',
-  },
-  {
-    period: '2020 — 2023',
-    role: 'Chef de projet & responsable d’activité',
-    place: 'AGRAME FARM · Souss-Massa',
+    period: 'Décembre 2020 — août 2023',
+    role: 'Chef de projet / responsable d’activité',
+    place: 'AGRAME FARM · Chtouka Aït Baha',
     detail:
-      'Direction opérationnelle d’un domaine de 8,86 ha : planification, énergie, maintenance des pompages électriques.',
+      'Direction opérationnelle d’un domaine de 8,86 ha : planification, énergie et maintenance des pompages électriques.',
   },
 ];
 
-const logiciels = [
-  'CANECO-BT',
-  'AutoCAD',
-  'Dialux EVO',
-  'PVSyst',
-  'Sunny Design',
-  'Praxedo',
-  'TIA Portal',
-  'MATLAB / Simulink',
-  'Power BI',
-  'Python',
+const outils = [
+  {
+    label: 'Études & dimensionnement',
+    items: ['CANECO-BT', 'Dialux EVO', 'PVSyst', 'Sunny Design'],
+  },
+  {
+    label: 'Conception & plans',
+    items: ['AutoCAD', 'Suite Adobe'],
+  },
+  {
+    label: 'Gestion & terrain',
+    items: ['Praxedo', 'Excel', 'Microsoft Office', 'Power BI'],
+  },
+  {
+    label: 'Automatisme & calcul',
+    items: ['TIA Portal', 'Proteus', 'PSIM', 'MATLAB / Simulink', 'Arduino'],
+  },
+  {
+    label: 'Données & code',
+    items: ['Python', 'SQL', 'C / C++'],
+  },
 ];
 
-const normes = ['NF C 15-100', 'Décret IRVE', 'CCS2', 'MCS', 'Marchés publics'];
+const innovation = [
+  'IA appliquée aux métiers de l’ingénierie',
+  'Automatisation des tâches et des processus',
+  'Développement Python',
+  'Claude Code & OpenCode',
+  'Pi (agent IA en terminal)',
+  'AI harnesses : Hermes, Claude Code, OpenCode',
+  'Visual Studio Code',
+  'Agents IA & workflows automatisés',
+  'Harness Engineering',
+  'Outils numériques & solutions métiers',
+];
+
+const normes = [
+  {
+    title: 'NF C 15-100',
+    text: 'Dimensionnement, protections et vérifications des installations basse tension.',
+  },
+  {
+    title: 'Décret IRVE',
+    text: 'Cadre réglementaire des infrastructures de recharge pour véhicules électriques.',
+  },
+  {
+    title: 'Marchés publics',
+    text: 'Lecture, chiffrage et suivi d’affaires dans un cadre public, notamment le marché DAE.',
+  },
+];
 ---
 
 <Base title={title} description={description}>
   <Nav />
 
   <main id="contenu">
-    <!-- 00 — HERO -->
-    <section class="border-b border-line" aria-labelledby="hero-title">
-      <div class="container-page grid items-center gap-14 py-14 md:py-20 lg:grid-cols-12 lg:gap-10 lg:py-24">
-        <div class="lg:col-span-7">
-          <p class="eyebrow flex items-center gap-3">
-            <span aria-hidden="true" class="inline-block h-1.5 w-1.5 bg-yellow"></span>
-            IRVE · CFO / CFA · Auvergne-Rhône-Alpes
-          </p>
+    <!-- 00 - HERO -->
+    <section class="relative overflow-hidden border-b border-line bg-paper" aria-labelledby="hero-title">
+      <div class="tech-grid-light absolute inset-0 opacity-50" aria-hidden="true"></div>
 
-          <h1 id="hero-title" class="mt-7 text-[clamp(2.25rem,5.5vw,4rem)] leading-[0.98]">
-            L’ingénierie IRVE,
-            <span class="bg-yellow px-2 box-decoration-clone text-ink">de l'expression du besoin</span>
-            à la mise en service.
-          </h1>
+      <div class="container-page relative">
+        <div class="relative grid gap-10 pb-12 pt-10 md:pt-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16 lg:pb-10 lg:pt-16 xl:gap-20">
+          <div class="relative z-10 min-w-0">
+            <p class="eyebrow flex items-center gap-3">
+              <span aria-hidden="true" class="block h-1.5 w-1.5 bg-yellow"></span>
+              Ingénieur d’études & chef de projet
+            </p>
 
-          <p class="mt-8 max-w-[50ch] text-[1.0625rem] leading-relaxed text-ink/75">
-            Expertise en études, pilotage et exécution de projets IRVE. De l’analyse du besoin aux notes de calcul,
-            en passant par les visites techniques, le dimensionnement, le chiffrage et le suivi des travaux.
-            Intervention sur des infrastructures de recharge AC/DC pouvant atteindre 1 MW.
-          </p>
+            <h1
+              id="hero-title"
+              class="mt-6 text-[clamp(2.15rem,5.2vw,3.9rem)] font-extrabold leading-[0.94] tracking-[-0.045em]"
+            >
+              <span class="block">L’ingénierie IRVE,</span>
+              <span class="block">
+                du{' '}<span class="accent-underline">premier relevé</span>
+              </span>
+              <span class="block lg:whitespace-nowrap">à la mise en service.</span>
+            </h1>
 
-          <div class="mt-9 flex flex-wrap gap-3">
-            <CtaButton href="#realisations" label="Consulter mes projets" />
-            <CtaButton href={withBase(siteConfig.cv)} label="Télécharger le CV (PDF)" variant="ghost" />
+            <div class="mt-8 max-w-[54ch]">
+              <p class="text-[1.0625rem] leading-relaxed text-steel">
+                Études, chiffrage, conduite de travaux et mise en service des infrastructures de recharge
+                AC/DC. J’interviens aussi sur le CFO / CFA : dimensionnement, protections, coordination et
+                supervision des installations électriques.
+              </p>
+
+              <div class="mt-8 flex flex-wrap gap-3">
+                <CtaButton href="#realisations" label="Voir les réalisations" />
+                <CtaButton href="#parcours" label="Parcours & CV" variant="ghost" />
+              </div>
+
+              <dl class="mt-9 flex flex-wrap gap-x-10 gap-y-4 border-t border-line pt-5">
+                <div>
+                  <dt class="font-mono text-[9px] uppercase tracking-[0.18em] text-steel">Basé à</dt>
+                  <dd class="mt-1 text-[0.875rem] font-semibold tracking-[-0.01em]">Lyon · Auvergne-Rhône-Alpes</dd>
+                </div>
+                <div>
+                  <dt class="font-mono text-[9px] uppercase tracking-[0.18em] text-steel">Domaines</dt>
+                  <dd class="mt-1 text-[0.875rem] font-semibold tracking-[-0.01em]">IRVE · CFO / CFA</dd>
+                </div>
+              </dl>
+            </div>
           </div>
 
-          <dl class="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-line pt-6">
-            <div>
-              <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-steel">Déploiement</dt>
-              <dd class="mt-1.5 text-[1.125rem] font-semibold tracking-[-0.03em]">+300 PdC</dd>
-            </div>
-            <div>
-              <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-steel">Certifications</dt>
-              <dd class="mt-1.5 text-[1.125rem] font-semibold tracking-[-0.03em]">P1 · P2 · P3</dd>
-            </div>
-            <div>
-              <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-steel">Habilitations</dt>
-              <dd class="mt-1.5 text-[1.125rem] font-semibold tracking-[-0.03em]">B2V · BR · BC</dd>
-            </div>
-          </dl>
+          <div
+            class="pointer-events-none absolute inset-x-0 top-[-1.5rem] z-0 h-0 sm:top-[-1rem] lg:pointer-events-auto lg:relative lg:z-auto lg:h-auto lg:-mt-8 xl:-mt-10"
+          >
+            <figure
+              class="relative ml-auto mr-[-2rem] w-[220px] max-w-none sm:mr-0 sm:w-[280px] lg:mx-auto lg:w-full lg:max-w-[460px]"
+            >
+              <div class="relative">
+                <AmbientField variant="hero" />
+                <svg
+                  class="hero-ring absolute left-1/2 top-[45%] z-[1] aspect-square w-[64%] max-w-none text-ink/25"
+                  viewBox="0 0 100 100"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <circle cx="50" cy="50" r="49.6" stroke="currentColor" stroke-width="0.35"></circle>
+                  <circle cx="50" cy="1.4" r="1.1" fill="currentColor" opacity="0.8"></circle>
+                  <circle cx="91" cy="72" r="0.9" fill="currentColor" opacity="0.55"></circle>
+                </svg>
+
+                <div
+                  class="hero-halo absolute left-1/2 top-[45%] z-0 aspect-square w-[58%] bg-yellow/70 lg:bg-yellow"
+                  aria-hidden="true"
+                ></div>
+
+                <Image
+                  src={portraitPrincipale}
+                  alt="Portrait de Zakariya AGRAME, ingénieur d’études et chef de projet IRVE"
+                  widths={[360, 540, 720, 900]}
+                  sizes="(min-width: 1024px) 460px, (min-width: 640px) 280px, 220px"
+                  format="webp"
+                  quality={86}
+                  class="relative z-10 mx-auto block aspect-square w-[86%] rounded-[50%] object-contain object-center opacity-80 lg:w-full lg:opacity-100"
+                  loading="eager"
+                  fetchpriority="high"
+                />
+              </div>
+
+            </figure>
+          </div>
         </div>
 
-        <div class="lg:col-span-5">
-          <figure>
-            <span aria-hidden="true" class="mb-4 block h-1 w-14 bg-yellow"></span>
-            <Image
-              src={portrait}
-              alt="Zakariya AGRAME, ingénieur d’études IRVE, casque de chantier"
-              widths={[320, 480, 640, 800]}
-              sizes="(min-width: 1024px) 460px, (min-width: 640px) 80vw, 92vw"
-              class="h-auto w-full"
-              loading="eager"
-              fetchpriority="high"
-            />
-            <figcaption
-              class="mt-4 flex items-baseline justify-between gap-4 border-t border-line pt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-steel"
-            >
-              <span>{siteConfig.owner}</span>
-              <span>Lyon · Auvergne-Rhône-Alpes</span>
-            </figcaption>
-          </figure>
-        </div>
+        <nav aria-label="Les quatre piliers" class="relative">
+          <ul class="grid grid-cols-2 gap-px border-t border-line bg-line lg:grid-cols-4">
+            {
+              [
+                { label: 'Ingénierie', href: '#expertise', icon: 'bolt' as const },
+                { label: 'Management', href: '#expertise', icon: 'route' as const },
+                { label: 'Réalisation', href: '#methode', icon: 'helmet' as const },
+                { label: 'Innovation', href: '#outils', icon: 'chip' as const },
+              ].map((pillar, i) => (
+                <li class="bg-paper">
+                  <a
+                    href={pillar.href}
+                    class="group flex min-h-[80px] items-center gap-3 px-2 py-4 transition-colors hover:bg-surface sm:px-4 lg:px-5"
+                  >
+                    <span class="font-mono text-[9px] tracking-[0.16em] text-steel">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span class="flex items-center gap-2.5 text-[0.8125rem] font-semibold uppercase tracking-[0.08em]">
+                      <Icon name={pillar.icon} size={16} class="text-yellow-ink" />
+                      {pillar.label}
+                    </span>
+                    <Icon
+                      name="arrow"
+                      size={14}
+                      class="ml-auto text-steel transition-transform duration-200 group-hover:translate-x-1 group-hover:text-ink"
+                    />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
       </div>
     </section>
 
-    <!-- 01 — PREUVES -->
+    <!-- 00 bis — CHIFFRES -->
     <ProofStrip />
 
-    <!-- 02 — EXPERTISE -->
-    <Section id="expertise" index="02" title="De la note de calcul au dossier des ouvrages." eyebrow="Prestations">
+    <!-- 01 — PILIERS -->
+    <Section
+      id="piliers"
+      index="01"
+      title="Quatre piliers. Une seule chaîne de responsabilité."
+      eyebrow="Positionnement"
+    >
       <p class="mt-6 max-w-2xl text-[1.0625rem] leading-relaxed text-steel">
-        Quatre prestations qui se tiennent : un dimensionnement sans plan ne se pose pas, un plan sans
-        note de calcul ne se défend pas.
+        Je ne dissocie pas l’étude du chantier, ni le budget de la technique. Chaque pilier nourrit les
+        autres — et le projet avance avec une seule personne responsable de la cohérence d’ensemble.
       </p>
 
-      <div class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 md:mt-16">
-        {services.map((service) => <ServiceCard {...service} />)}
+      <PillarGrid />
+    </Section>
+
+    <!-- 02 — EXPERTISE -->
+    <Section
+      id="expertise"
+      index="02"
+      title="De l’expression du besoin au dossier des ouvrages."
+      eyebrow="Expertise"
+      tone="surface"
+    >
+      <p class="mt-6 max-w-2xl text-[1.0625rem] leading-relaxed text-steel">
+        Trois familles de compétences qui se répondent : ce qui se calcule, ce qui se pilote et ce qui se
+        tient sur le terrain.
+      </p>
+
+      <div class="mt-12 grid gap-x-8 gap-y-12 lg:grid-cols-3 md:mt-16">
+        {
+          expertises.map((expertise) => (
+            <article class="group relative border-t border-line pt-6" data-reveal>
+              <span
+                aria-hidden="true"
+                class="absolute left-0 top-0 h-px w-0 bg-yellow transition-[width] duration-300 ease-out group-hover:w-full"
+              />
+              <div class="flex items-start justify-between gap-4">
+                <span class="flex h-10 w-10 items-center justify-center border border-line bg-paper text-ink transition-colors group-hover:border-ink group-hover:bg-yellow">
+                  <Icon name={expertise.icon} size={19} />
+                </span>
+                <span class="font-mono text-[10px] tracking-[0.18em] text-steel">{expertise.index}</span>
+              </div>
+
+              <h3 class="mt-6 text-[1.125rem] font-semibold leading-snug tracking-[-0.02em]">
+                {expertise.title}
+              </h3>
+              <p class="mt-2 text-[0.9375rem] leading-relaxed text-steel">{expertise.description}</p>
+
+              <ul class="mt-5 space-y-1.5">
+                {expertise.items.map((item) => (
+                  <li class="flex gap-2.5 text-[0.8125rem] leading-snug text-ink/70">
+                    <span aria-hidden="true" class="mt-[0.5em] block h-1 w-1 shrink-0 bg-yellow-ink" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
       </div>
 
-      <div class="mt-14 grid gap-8 border-t border-line pt-8 md:grid-cols-2 md:mt-20">
-        <div>
-          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-steel">Logiciels métier</p>
-          <ul class="mt-4 flex flex-wrap gap-x-3 gap-y-2">
-            {
-              logiciels.map((item) => (
-                <li class="border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink/70">
-                  {item}
-                </li>
-              ))
-            }
-          </ul>
+      <div class="mt-14 grid gap-8 border-t border-line pt-8 md:mt-20 lg:grid-cols-12" data-reveal>
+        <div class="lg:col-span-4">
+          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-steel">Sous-traitants</p>
+          <h3 class="mt-3 max-w-xs text-[1.25rem] font-semibold leading-tight tracking-[-0.03em]">
+            La sous-traitance se pilote, elle ne s’improvise pas.
+          </h3>
         </div>
-        <div>
-          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-steel">Normes & cadres</p>
-          <ul class="mt-4 flex flex-wrap gap-x-3 gap-y-2">
-            {
-              normes.map((item) => (
-                <li class="border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink/70">
-                  {item}
-                </li>
-              ))
-            }
-          </ul>
-        </div>
+        <ul class="grid gap-3 sm:grid-cols-2 lg:col-span-8">
+          {
+            sousTraitance.map((item) => (
+              <li class="flex gap-3 border-t border-line/70 pt-3 text-[0.875rem] leading-relaxed text-ink/75">
+                <span aria-hidden="true" class="mt-[0.45em] block h-1.5 w-1.5 shrink-0 bg-yellow" />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </Section>
 
@@ -250,8 +403,6 @@ const normes = ['NF C 15-100', 'Décret IRVE', 'CCS2', 'MCS', 'Marchés publics'
       index="03"
       title="Huit étapes. Aucune ne démarre sans la précédente."
       eyebrow="Méthode"
-      tone="surface"
-      class="tech-grid-light"
     >
       <p class="mt-6 max-w-2xl text-[1.0625rem] leading-relaxed text-steel">
         La même chaîne pour une borne AC en parking et pour une station 1 MW. Ce qui change, c’est
@@ -261,90 +412,107 @@ const normes = ['NF C 15-100', 'Décret IRVE', 'CCS2', 'MCS', 'Marchés publics'
       <MethodDiagram />
     </Section>
 
-    <!-- 04 — COLLABORATION -->
-    <Section
-      id="collaboration"
-      index="04"
-      title="Un renfort technique, pas un prestataire de plus."
-      eyebrow="Collaboration"
-    >
-      <div class="mt-12 grid gap-x-8 gap-y-10 md:grid-cols-3">
-        {
-          partners.map((partner) => (
-            <article class="border-t border-line pt-6" data-reveal>
-              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-yellow-ink">{partner.label}</p>
-              <h3 class="mt-4 text-[1.125rem] font-semibold leading-snug tracking-[-0.02em]">{partner.title}</h3>
-              <p class="mt-3 text-[0.9375rem] leading-relaxed text-steel">{partner.text}</p>
-              <a
-                href={siteConfig.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="link-underline mt-5 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink"
-              >
-                Voir le profil
-              </a>
-            </article>
-          ))
-        }
-      </div>
-
-      <div class="mt-14 border-l-2 border-yellow bg-surface p-6 md:mt-16 md:p-8" data-reveal>
-        <div class="grid gap-6 md:grid-cols-12 md:items-start">
-          <div class="md:col-span-5">
-            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-steel">Mentorat</p>
-            <h3 class="mt-3 text-[1.25rem] font-semibold leading-tight tracking-[-0.03em]">
-              Étudiants et jeunes ingénieurs
-            </h3>
-          </div>
-          <div class="md:col-span-7">
-            <p class="text-[0.9375rem] leading-relaxed text-ink/75">
-              Relecture de livrables, méthodologie d’étude, préparation d’entretiens techniques. Un
-              accompagnement court et concret, sans programme tout fait.
-            </p>
-            <a
-              href={siteConfig.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="link-underline mt-4 inline-flex font-mono text-[10px] uppercase tracking-[0.16em] text-ink"
-            >
-              Voir le parcours
-            </a>
-          </div>
-        </div>
-      </div>
-    </Section>
-
-    <!-- 05 — RÉALISATIONS -->
+    <!-- 04 — RÉALISATIONS -->
     <Section
       id="realisations"
-      index="05"
-      title="Un portfolio bâti sur des retours d'expérience terrain."
-      eyebrow="Projets & Références"
+      index="04"
+      title="Un portfolio bâti sur des retours d’expérience terrain."
+      eyebrow="Projets & références"
       tone="surface"
     >
       <p class="mt-6 max-w-2xl text-[1.0625rem] leading-relaxed text-steel">
-        Dossiers d'études et de déploiement réalisés pour des acteurs majeurs des marchés publics et privés.
+        Cinq opérations représentatives : haute puissance, déploiement multisite, flotte logistique,
+        recharge rapide et marché public. Les fiches décrivent mon intervention — pas la propriété des
+        projets.
       </p>
 
       <PortfolioGrid />
     </Section>
 
-    <!-- 06 — PARCOURS -->
+    <!-- 05 — PARCOURS -->
     <Section
       id="parcours"
-      index="06"
+      index="05"
       title="Double diplôme d’ingénieur, major de promotion, six ans de terrain."
-      eyebrow="Parcours"
+      eyebrow="Parcours & formation"
     >
+      <div class="mt-10 border border-ink bg-ink p-6 text-paper md:p-8" data-reveal>
+        <div class="grid gap-8 lg:grid-cols-12 lg:items-start">
+          <div class="lg:col-span-5">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-yellow">Positionnement</p>
+            <h3 class="mt-3 text-[clamp(1.5rem,2.8vw,2rem)] leading-tight text-paper">
+              Chef de projet & responsable d’activité
+            </h3>
+          </div>
+          <dl class="grid gap-6 sm:grid-cols-3 lg:col-span-7">
+            <div class="border-t border-paper/20 pt-4">
+              <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-yellow">Ingénierie</dt>
+              <dd class="mt-2 text-[0.875rem] leading-relaxed text-paper/65">
+                Études, dimensionnement, notes de calcul et dossiers d’exécution.
+              </dd>
+            </div>
+            <div class="border-t border-paper/20 pt-4">
+              <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-yellow">Management</dt>
+              <dd class="mt-2 text-[0.875rem] leading-relaxed text-paper/65">
+                Affaires, budgets, délais, clients, fournisseurs et sous-traitants.
+              </dd>
+            </div>
+            <div class="border-t border-paper/20 pt-4">
+              <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-yellow">Réalisation</dt>
+              <dd class="mt-2 text-[0.875rem] leading-relaxed text-paper/65">
+                Chantiers, essais, mise en service, réception et exploitation.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
       <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div class="lg:col-span-7">
-          <Timeline entries={parcours} />
+          <div class="flex items-baseline justify-between gap-4 border-b border-line pb-3">
+            <h3 class="text-[1.125rem] font-semibold tracking-[-0.02em]">Formation</h3>
+            <span class="font-mono text-[9px] uppercase tracking-[0.14em] text-steel">4 diplômes</span>
+          </div>
+
+          <ol class="mt-2">
+            {
+              formation.map((item) => (
+                <li class="border-b border-line/70 py-6" data-reveal>
+                  <div class="grid gap-3 sm:grid-cols-12 sm:gap-6">
+                    <p class="font-mono text-[10px] tracking-[0.14em] text-steel sm:col-span-2">{item.year}</p>
+                    <div class="sm:col-span-10">
+                      <div class="flex flex-wrap items-center gap-2.5">
+                        <h4 class="text-[1rem] font-semibold leading-snug tracking-[-0.02em]">{item.title}</h4>
+                        {item.major && (
+                          <span class="inline-flex items-center gap-1.5 border border-ink bg-yellow px-2 py-1 font-mono text-[8px] font-medium uppercase tracking-[0.12em] text-ink">
+                            <Icon name="award" size={11} />
+                            Major de promotion
+                          </span>
+                        )}
+                      </div>
+                      <p class="mt-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-yellow-ink">
+                        {item.school} · {item.period}
+                      </p>
+                      <p class="mt-2 text-[0.875rem] leading-relaxed text-steel">{item.detail}</p>
+                    </div>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
         </div>
 
         <aside class="lg:col-span-5">
-          <div class="border border-line bg-surface p-6 md:p-8" data-reveal>
-            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-steel">Dossiers</p>
-            <ul class="mt-5 space-y-3">
+          <div class="flex items-baseline justify-between gap-4 border-b border-line pb-3">
+            <h3 class="text-[1.125rem] font-semibold tracking-[-0.02em]">Expérience</h3>
+            <span class="font-mono text-[9px] uppercase tracking-[0.14em] text-steel">Terrain</span>
+          </div>
+
+          <Timeline entries={experience} />
+
+          <div class="mt-8 border border-line bg-surface p-5 md:p-6" data-reveal>
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-steel">Dossiers & liens</p>
+            <ul class="mt-4 space-y-3">
               <li>
                 <a
                   class="group flex items-baseline justify-between gap-4 border-b border-line pb-3"
@@ -374,7 +542,7 @@ const normes = ['NF C 15-100', 'Décret IRVE', 'CCS2', 'MCS', 'Marchés publics'
                   class="group flex items-baseline justify-between gap-4"
                   href={siteConfig.linkedin}
                   target="_blank"
-                  rel="noopener"
+                  rel="noopener noreferrer"
                 >
                   <span class="text-[0.9375rem] font-semibold group-hover:underline decoration-yellow decoration-2 underline-offset-4">
                     Profil LinkedIn
@@ -384,7 +552,7 @@ const normes = ['NF C 15-100', 'Décret IRVE', 'CCS2', 'MCS', 'Marchés publics'
               </li>
             </ul>
 
-            <p class="mt-6 font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-steel">
+            <p class="mt-5 border-t border-line pt-4 font-mono text-[9px] uppercase leading-relaxed tracking-[0.12em] text-steel">
               Habilitations BR · BC · B2V · B0/H0(V) · B1V
               <br />
               Certifications IRVE P1 · P2 · P3
@@ -394,25 +562,98 @@ const normes = ['NF C 15-100', 'Décret IRVE', 'CCS2', 'MCS', 'Marchés publics'
       </div>
     </Section>
 
-    <!-- 07 — CONTACT / LIENS -->
+    <!-- 06 — OUTILS & INNOVATION -->
     <Section
-      id="contact"
-      index="07"
-      title="Écrivez-moi."
-      eyebrow="Contact & Liens"
-      tone="surface"
+      id="outils"
+      index="06"
+      title="Les outils ne remplacent pas le jugement. Ils le rendent plus rapide."
+      eyebrow="Outils & innovation"
+      tone="ink"
+      class="tech-grid"
     >
+      <p class="mt-6 max-w-2xl text-[1.0625rem] leading-relaxed text-paper/60">
+        Une boîte à outils éprouvée sur des projets réels, complétée par une pratique quotidienne de
+        l’automatisation et des agents IA.
+      </p>
+
+      <div class="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-7">
+          <div class="grid gap-x-8 gap-y-8 sm:grid-cols-2">
+            {
+              outils.map((group) => (
+                <div class="border-t border-paper/15 pt-4" data-reveal>
+                  <p class="font-mono text-[9px] uppercase tracking-[0.16em] text-yellow">{group.label}</p>
+                  <ul class="mt-3 flex flex-wrap gap-x-2 gap-y-2">
+                    {group.items.map((item) => (
+                      <li class="border border-paper/20 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-paper/65">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <aside class="lg:col-span-5">
+          <div class="border border-paper/20 bg-ink-2 p-6 md:p-7" data-reveal>
+            <div class="flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center bg-yellow text-ink">
+                <Icon name="chip" size={20} />
+              </span>
+              <div>
+                <p class="font-mono text-[9px] uppercase tracking-[0.16em] text-paper/45">Pilier 04</p>
+                <h3 class="text-[1.0625rem] font-semibold tracking-[-0.02em] text-paper">Innovation numérique</h3>
+              </div>
+            </div>
+
+            <ul class="mt-6 space-y-2.5">
+              {innovation.map((item) => (
+                <li class="flex gap-3 text-[0.875rem] leading-snug text-paper/70">
+                  <span aria-hidden="true" class="mt-[0.5em] block h-1 w-1 shrink-0 bg-yellow" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <p class="mt-6 border-t border-paper/15 pt-4 text-[0.8125rem] leading-relaxed text-paper/50">
+              Approche Harness Engineering : structurer, orchestrer et fiabiliser le travail avec Pi,
+              Hermes et les agents IA, sans perdre la validation humaine.
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="mt-14 border-t border-paper/15 pt-8" data-reveal>
+        <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-paper/45">Normes & cadres</p>
+        <dl class="mt-5 grid gap-6 md:grid-cols-3">
+          {
+            normes.map((norme) => (
+              <div class="border-t border-paper/15 pt-4">
+                <dt class="text-[1rem] font-semibold tracking-[-0.02em] text-paper">{norme.title}</dt>
+                <dd class="mt-2 text-[0.875rem] leading-relaxed text-paper/55">{norme.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </Section>
+
+    <!-- 07 — CONTACT -->
+    <Section id="contact" index="07" title="Parlons de votre prochain projet." eyebrow="Contact" tone="surface">
       <div class="mt-12 grid gap-12 md:grid-cols-12">
         <div class="md:col-span-7">
           <p class="max-w-xl text-[1.0625rem] leading-relaxed text-ink/75">
-            Un projet, une question, un échange sur l’ingénierie IRVE ? Envoyez un message ci-contre.
-            Votre adresse sert uniquement à vous répondre : celle du destinataire n’est pas publiée.
+            Un projet d’infrastructure, une étude à renforcer, un chantier à piloter ? Décrivez le
+            contexte, l’échéance et le périmètre attendu. Je reviens vers vous avec une réponse concrète.
           </p>
+
           <div class="mt-8 border-t border-line pt-6">
-            <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-steel">Écrivez-moi</p>
+            <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-steel">Formulaire de contact</p>
             <p class="mt-3 max-w-md text-[0.9375rem] leading-relaxed text-ink/75">
-              Le formulaire est hébergé par FormSubmit : votre message m'arrive directement, sans que
-              mon adresse email soit publiée.
+              Le formulaire est hébergé par FormSubmit : votre message arrive directement, sans que mon
+              adresse email soit publiée.
             </p>
             <div class="mt-5 flex flex-wrap gap-3">
               <CtaButton
@@ -420,8 +661,24 @@ const normes = ['NF C 15-100', 'Décret IRVE', 'CCS2', 'MCS', 'Marchés publics'
                 label="Envoyer un message"
                 external={true}
               />
+              <CtaButton href={withBase(siteConfig.cv)} label="Télécharger le CV" variant="ghost" />
             </div>
           </div>
+
+          <dl class="mt-10 grid gap-5 sm:grid-cols-3">
+            <div class="border-t border-line pt-3">
+              <dt class="font-mono text-[9px] uppercase tracking-[0.14em] text-steel">Contexte</dt>
+              <dd class="mt-1.5 text-[0.875rem] leading-snug text-ink/70">Site, existant, contraintes.</dd>
+            </div>
+            <div class="border-t border-line pt-3">
+              <dt class="font-mono text-[9px] uppercase tracking-[0.14em] text-steel">Échéance</dt>
+              <dd class="mt-1.5 text-[0.875rem] leading-snug text-ink/70">Planning et jalons attendus.</dd>
+            </div>
+            <div class="border-t border-line pt-3">
+              <dt class="font-mono text-[9px] uppercase tracking-[0.14em] text-steel">Périmètre</dt>
+              <dd class="mt-1.5 text-[0.875rem] leading-snug text-ink/70">Étude, pilotage ou exécution.</dd>
+            </div>
+          </dl>
         </div>
 
         <aside class="md:col-span-5 border-t border-line pt-6">
@@ -441,9 +698,21 @@ const normes = ['NF C 15-100', 'Décret IRVE', 'CCS2', 'MCS', 'Marchés publics'
               {siteConfig.location}
             </li>
           </ul>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <CtaButton href={withBase(siteConfig.cv)} label="CV (PDF)" variant="ghost" />
-            <CtaButton href={withBase(siteConfig.dossier)} label="Dossier technique (PDF)" variant="ghost" />
+
+          <div class="mt-8 border border-line bg-paper p-5">
+            <p class="font-mono text-[9px] uppercase tracking-[0.16em] text-steel">Documents</p>
+            <ul class="mt-3 space-y-2">
+              <li>
+                <a class="link-underline font-mono text-[11px] uppercase tracking-[0.1em]" href={withBase(siteConfig.cv)} download>
+                  CV (PDF)
+                </a>
+              </li>
+              <li>
+                <a class="link-underline font-mono text-[11px] uppercase tracking-[0.1em]" href={withBase(siteConfig.dossier)} download>
+                  Dossier technique (PDF)
+                </a>
+              </li>
+            </ul>
           </div>
         </aside>
       </div>
@@ -452,3 +721,4 @@ const normes = ['NF C 15-100', 'Décret IRVE', 'CCS2', 'MCS', 'Marchés publics'
 
   <Footer />
 </Base>
+

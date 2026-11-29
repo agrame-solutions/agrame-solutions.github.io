@@ -1,0 +1,169 @@
+---
+/**
+ * Visuels techniques des projets — schémas linéaires, pas de photographies
+ * non autorisées. Chaque variante évoque la typologie réelle du projet.
+ */
+type Variant = 'high-power' | 'multi-site' | 'logistics' | 'rapid' | 'public';
+
+interface Props {
+  variant: Variant;
+  class?: string;
+}
+
+const { variant, class: extra = '' } = Astro.props;
+
+const label = {
+  'font-family': 'IBM Plex Mono, monospace',
+  'font-size': '8',
+  'letter-spacing': '1.6',
+  fill: 'currentColor',
+  opacity: '0.55',
+};
+const strong = {
+  'font-family': 'Archivo, Arial, sans-serif',
+  'font-weight': '800',
+  'letter-spacing': '-1.2',
+  fill: 'currentColor',
+};
+const line = {
+  fill: 'none',
+  stroke: 'currentColor',
+  'stroke-width': '1.2',
+};
+const yellow = '#FFC400';
+---
+
+<svg
+  viewBox="0 0 400 220"
+  class:list={['h-full w-full', extra]}
+  aria-hidden="true"
+  focusable="false"
+>
+  {
+    variant === 'high-power' && (
+      <g>
+        <g {...line}>
+          <rect x="28" y="72" width="62" height="76" />
+          <path d="M38 88c8 0 8 8 16 8s8-8 16-8 8 8 16 8 8-8 8-8M38 108c8 0 8 8 16 8s8-8 16-8 8 8 16 8 8-8 8-8M38 128c8 0 8 8 16 8s8-8 16-8 8 8 16 8 8-8 8-8" />
+          <path d="M90 110h78M168 110v-38M168 110v38M168 72h46M168 148h46" />
+          <rect x="214" y="56" width="30" height="32" />
+          <rect x="214" y="132" width="30" height="32" />
+          <path d="M244 72h34v76h-34" />
+          <rect x="300" y="62" width="34" height="92" />
+          <rect x="306" y="72" width="22" height="20" />
+          <path d="M306 108h22M306 122h22M306 136h10" />
+          <circle cx="317" cy="146" r="2" />
+        </g>
+        <path d="M166 90l-12 22h11l-4 18 18-26h-11l4-14z" fill={yellow} />
+        <path d="M312 84l-6 12h6l-2 9 9-14h-6l3-7z" fill={yellow} />
+        <text x="28" y="170" {...label}>TRANSFORMATEUR</text>
+        <text x="28" y="50" {...strong} font-size="34">1 MW</text>
+        <text x="132" y="50" {...label}>2 000 kVA</text>
+        <text x="300" y="170" {...label}>DISPENSERS DC</text>
+        <text x="214" y="190" {...label}>RÉSEAU HTA / BT</text>
+      </g>
+    )
+  }
+
+  {
+    variant === 'multi-site' && (
+      <g>
+        <g {...line}>
+          <path d="M30 44h340M30 44v8M70 44v8M110 44v8M150 44v8M190 44v8M230 44v8M270 44v8M310 44v8M350 44v8" />
+          {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => {
+            const col = i % 4;
+            const row = Math.floor(i / 4);
+            const x = 42 + col * 62;
+            const y = 82 + row * 38;
+            return (
+              <g>
+                <rect x={x} y={y} width="30" height="20" />
+                <path d={`M${x + 15} 52v${y - 52}`} opacity="0.35" />
+              </g>
+            );
+          })}
+          <rect x="42" y="196" width="30" height="0" />
+        </g>
+        <rect x="290" y="82" width="30" height="20" fill={yellow} stroke="none" />
+        <rect x="42" y="158" width="30" height="20" fill={yellow} stroke="none" />
+        <text x="30" y="30" {...label}>DÉPLOIEMENT MULTISITE</text>
+        <text x="30" y="212" {...strong} font-size="26">13 SITES</text>
+        <text x="150" y="212" {...label}>+120 POINTS DE CHARGE</text>
+        <text x="290" y="212" {...label}>AUVERGNE-RHÔNE-ALPES</text>
+      </g>
+    )
+  }
+
+  {
+    variant === 'logistics' && (
+      <g>
+        <g {...line}>
+          <path d="M28 92h126v62H28V92Z" />
+          <path d="M154 112h38l24 24v18h-62v-42Z" />
+          <path d="M154 112h38v24h-38" />
+          <circle cx="66" cy="164" r="10" />
+          <circle cx="190" cy="164" r="10" />
+          <path d="M76 164h104M28 154h-8M28 110h-8" />
+          <rect x="292" y="76" width="26" height="88" />
+          <rect x="298" y="86" width="14" height="16" />
+          <path d="M298 116h14M298 130h14M298 144h8" />
+          <path d="M292 118c-22 0-22 32-44 32" />
+        </g>
+        <path d="M302 88l-5 11h5l-2 8 8-12h-5l3-7z" fill={yellow} />
+        <text x="28" y="52" {...strong} font-size="30">4 × 44 kW</text>
+        <text x="150" y="52" {...label}>FLOTTE POIDS LOURDS</text>
+        <text x="28" y="200" {...label}>SITE LOGISTIQUE DE MIONS</text>
+        <text x="292" y="190" {...label}>SUPERVISION</text>
+      </g>
+    )
+  }
+
+  {
+    variant === 'rapid' && (
+      <g>
+        <g {...line}>
+          <rect x="28" y="62" width="156" height="104" />
+          <rect x="216" y="62" width="156" height="104" />
+          <rect x="48" y="88" width="34" height="56" />
+          <rect x="128" y="88" width="34" height="56" />
+          <rect x="236" y="94" width="22" height="44" />
+          <rect x="270" y="94" width="22" height="44" />
+          <rect x="304" y="94" width="22" height="44" />
+          <rect x="338" y="94" width="22" height="44" />
+          <path d="M65 88v-8M145 88v-8M247 94v-8M281 94v-8M315 94v-8M349 94v-8" />
+        </g>
+        <path d="M62 100l-5 12h5l-2 9 9-14h-5l3-7z" fill={yellow} />
+        <path d="M142 100l-5 12h5l-2 9 9-14h-5l3-7z" fill={yellow} />
+        <path d="M353 98l-4 9h4l-1 7 6-10h-4l2-6z" fill={yellow} />
+        <text x="28" y="42" {...strong} font-size="26">2 × 240 kW</text>
+        <text x="216" y="42" {...strong} font-size="26">4 × 22 kW</text>
+        <text x="28" y="188" {...label}>CHARGE RAPIDE DC</text>
+        <text x="216" y="188" {...label}>CHARGE AC</text>
+      </g>
+    )
+  }
+
+  {
+    variant === 'public' && (
+      <g>
+        <g {...line}>
+          <path d="M28 58h98v118H28V58Z" />
+          <path d="M28 58l98 0M42 78h18M70 78h18M42 100h18M70 100h18M42 122h18M70 122h18M42 144h18M70 144h18" />
+          <path d="M126 176h246M160 112h212M160 134h212M160 156h212M160 112v64M212 112v64M264 112v64M316 112v64M368 112v64" />
+          <rect x="180" y="120" width="10" height="22" />
+          <rect x="232" y="142" width="10" height="22" />
+          <rect x="284" y="120" width="10" height="22" />
+          <rect x="336" y="142" width="10" height="22" />
+          <path d="M185 142v-8M237 164v-8M289 142v-8M341 164v-8" />
+        </g>
+        <path d="M184 126l-3 8h3l-1 6 6-10h-3l2-4z" fill={yellow} />
+        <path d="M288 126l-3 8h3l-1 6 6-10h-3l2-4z" fill={yellow} />
+        <text x="28" y="42" {...strong} font-size="26">7 → 180 kW</text>
+        <text x="160" y="42" {...label}>TERTIAIRE & PUBLIC</text>
+        <text x="28" y="202" {...label}>MARCHÉ DAE</text>
+        <text x="160" y="202" {...label}>HAGER · SCHNEIDER ELECTRIC</text>
+      </g>
+    )
+  }
+</svg>
+

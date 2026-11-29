@@ -1,172 +1,128 @@
 ---
+import Icon from '../Icon.astro';
 import ProjectCardNew from './ProjectCardNew.astro';
+import ReferenceWall from './ReferenceWall.astro';
 
-const typologies = [
-  { id: 'haute-puissance', label: 'Haute Puissance (AC/DC)' },
-  { id: 'multi-sites', label: 'Déploiement Multi-sites' },
-  { id: 'flottes-logistique', label: 'Flottes & Logistique' },
-  { id: 'marches-publics', label: 'Marchés Publics & Tertiaire' },
-];
-
-// Liste des projets consolidés avec donneurs d'ordre et détails
+/**
+ * Portfolio consolidé : cinq fiches représentatives avec vraies photos.
+ * Liens de détail désactivés temporairement selon la consigne 6.
+ */
 const projets = [
   {
     id: 'zunder-genas-1mw',
     client: 'Zunder · Genas',
     donneurOrdre: 'Zunder France',
-    title: 'Station Haute Puissance 1 MW',
-    typologie: 'Haute Puissance (AC/DC)',
-    cat: 'haute-puissance',
+    title: 'Station poids lourds 1 000 kW',
+    typologie: 'Recharge poids lourds',
     puissance: '1 000 kW',
-    resume: 'Étude d’exécution et suivi complet d’une station de recharge haute puissance de 1 MW, du raccordement à la mise en service.',
+    annee: '2025-2026',
+    visual: 'high-power',
+    resume:
+      'Études, gestion des travaux, supervision de chantier et mise en service d’une station poids lourds de 1 000 kW, menées personnellement de bout en bout.',
     metrics: [
-      { label: 'Puissance installée', value: '1 000 kW' },
-      { label: 'Périmètre', value: 'Étude + suivi de chantier' },
+      { label: 'Phase', value: 'PL 1 000 kW' },
+      { label: 'Transformation', value: '2 000 kVA' },
+      { label: 'Périmètre', value: 'Études → mise en service' },
     ],
-  },
-  {
-    id: 'mcs-2000-kva',
-    client: 'Station Megawatt Charging System',
-    donneurOrdre: 'Poids Lourds',
-    title: 'Raccordement 2 000 kVA — MCS / CCS2',
-    typologie: 'Haute Puissance (AC/DC)',
-    cat: 'haute-puissance',
-    puissance: '2 000 kVA',
-    resume: 'Étude de raccordement d’un transformateur de 2 000 kVA, deux départs 800 A et 35 m de câble de puissance pour une station MCS / CCS2.',
-    metrics: [
-      { label: 'Transformateur', value: '2 000 kVA' },
-      { label: 'Départs', value: '2 × 800 A' },
-    ],
+    featured: true,
   },
   {
     id: 'urssaf-aura-120-pdc',
     client: 'URSSAF Auvergne-Rhône-Alpes',
-    donneurOrdre: 'DAE (Direction des Achats de l’État)',
+    donneurOrdre: 'URSSAF AuRA',
     title: '120 points de charge sur 13 sites',
-    typologie: 'Déploiement Multi-sites',
-    cat: 'multi-sites',
-    puissance: '120 PdC',
-    resume: 'Déploiement d’environ 120 points de charge IRVE répartis sur 13 sites régionaux, pour un budget d’environ 360 k€.',
+    typologie: 'Déploiement multisite',
+    puissance: '+120 PdC',
+    annee: '2024-2025',
+    visual: 'multi-site',
+    resume:
+      'Intervention sur 13 sites régionaux et plus de 120 points de charge : coordination technique et suivi des opérations de déploiement.',
     metrics: [
-      { label: 'Points de charge', value: '≈ 120' },
-      { label: 'Nombre de sites', value: '13 sites' },
+      { label: 'Sites', value: '13' },
+      { label: 'Points de charge', value: '+120' },
     ],
   },
   {
     id: 'xpo-circontrol-44kw',
-    client: 'XPO Logistics',
-    donneurOrdre: 'XPO Logistics',
-    title: 'Recharge poids lourds & supervision',
-    typologie: 'Flottes & Logistique',
-    cat: 'flottes-logistique',
+    client: 'XPO Logistics · Mions',
+    donneurOrdre: 'TotalEnergies',
+    title: 'Recharge poids lourds',
+    typologie: 'Logistique & flotte',
     puissance: '4 × 44 kW',
-    resume: 'Mise en service et reprise de supervision de 4 bornes Circontrol 44 kW avec armoire IRVE dédiée, point de livraison et génie civil.',
+    annee: '2025',
+    visual: 'logistics',
+    resume:
+      'Études, dimensionnement, suivi des travaux, coordination des interventions et mise en service du site logistique de Mions.',
     metrics: [
       { label: 'Bornes', value: '4 × 44 kW' },
-      { label: 'Infrastructures', value: 'Armoire dédiée + GC' },
+      { label: 'Site', value: 'Mions' },
     ],
   },
   {
-    id: 'totalenergies-autel-chassieu',
-    client: 'Station Autel · Chassieu',
-    donneurOrdre: 'TotalEnergies / DRIVECO',
-    title: 'Station DC 240 kW & AC 22 kW',
-    typologie: 'Haute Puissance (AC/DC)',
-    cat: 'haute-puissance',
+    id: 'eve-carplug-chassieu',
+    client: 'EVE Carplug',
+    donneurOrdre: 'Station de recharge rapide',
+    title: '2 bornes DC 240 kW & 4 bornes AC 22 kW',
+    typologie: 'Recharge rapide',
     puissance: '2 × 240 kW DC',
-    resume: 'Conception et dimensionnement pour station de recharge rapide : 2 bornes DC 240 kW et 4 bornes AC 22 kW.',
+    annee: '',
+    visual: 'rapid',
+    resume:
+      'Conception, dimensionnement et architecture électrique d’une station associant recharge rapide DC et recharge AC sur un même site.',
     metrics: [
-      { label: 'Bornes DC', value: '2 × 240 kW' },
-      { label: 'Bornes AC', value: '4 × 2 × 22 kW' },
+      { label: 'DC', value: '2 × 240 kW' },
+      { label: 'AC', value: '4 × 22 kW' },
     ],
   },
   {
-    id: 'france-travail-la-poste',
-    client: 'Sites Tertiaires & Acteurs Publics',
-    donneurOrdre: 'France Travail / La Poste / ENGIE',
-    title: 'Infrastructures Tertiaires Multi-sites',
-    typologie: 'Marchés Publics & Tertiaire',
-    cat: 'marches-publics',
-    puissance: 'Multi-puissances',
-    resume: 'Études d’exécution et visites techniques pour la mise en conformité et le déploiement de bornes de recharge sur parkings tertiaires.',
+    id: 'marche-dae-tertiaire-public',
+    client: 'Marché DAE',
+    donneurOrdre: 'Tertiaire & acteurs publics',
+    title: 'Infrastructures de recharge multisites',
+    typologie: 'Tertiaire & public',
+    puissance: '7 → 180 kW',
+    annee: '',
+    visual: 'public',
+    resume:
+      'Pilotage de travaux d’installation sur plusieurs sites : bornes AC 22 kW, Hager Witty Park 2 et Schneider Electric EVlink, de 7 à 180 kW.',
     metrics: [
-      { label: 'Cadre', value: 'Marchés publics & privés' },
-      { label: 'Missions', value: 'Relevés, Visites, EXE' },
+      { label: 'Puissance', value: '7 → 180 kW' },
+      { label: 'Équipements', value: 'Hager · Schneider' },
     ],
   },
 ];
 ---
 
-<div class="mt-12" data-reveal>
-  {/* Filtres par typologies */}
-  <div class="flex flex-wrap gap-2 border-b border-line pb-6" id="portfolio-filters">
-    <button
-      type="button"
-      data-filter="all"
-      class="filter-btn active border border-ink bg-ink px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-paper transition-all hover:bg-yellow hover:text-ink"
-    >
-      Tous les projets
-    </button>
-    {
-      typologies.map((t) => (
-        <button
-          type="button"
-          data-filter={t.id}
-          class="filter-btn border border-line bg-surface px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink transition-all hover:border-ink hover:bg-paper"
-        >
-          {t.label}
-        </button>
-      ))
-    }
-  </div>
-
-  {/* Grille de projets */}
-  <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="portfolio-grid">
-    {
-      projets.map((p) => (
-        <div data-cat={p.cat} class="project-item">
-          <ProjectCardNew
-            id={p.id}
-            client={p.client}
-            title={p.title}
-            typologie={p.typologie}
-            puissance={p.puissance}
-            donneurOrdre={p.donneurOrdre}
-            metrics={p.metrics}
-            resume={p.resume}
-          />
-        </div>
-      ))
-    }
-  </div>
+<div class="mt-10 border-l-2 border-yellow bg-surface p-5 md:p-6" data-reveal>
+  <p class="flex items-start gap-3 text-[0.875rem] leading-relaxed text-ink/75">
+    <span class="mt-0.5 shrink-0 text-yellow-ink"><Icon name="shield" size={18} /></span>
+    <span>
+      <strong class="font-semibold text-ink">Cadre professionnel.</strong> Ces projets ont été réalisés dans un cadre
+      salarié. Ils ne sont pas la propriété d’AGRAME ZAKARIYA. Aucun montant, marge, plan d’exécution, donnée
+      contractuelle ou information technique sensible n’est publié.
+    </span>
+  </p>
 </div>
 
-<script>
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const items = document.querySelectorAll('.project-item');
+<div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+  {
+    projets.map((projet) => (
+      <ProjectCardNew
+        id={projet.id}
+        client={projet.client}
+        title={projet.title}
+        typologie={projet.typologie}
+        puissance={projet.puissance}
+        annee={projet.annee}
+        donneurOrdre={projet.donneurOrdre}
+        metrics={projet.metrics}
+        resume={projet.resume}
+        visual={projet.visual}
+        featured={projet.featured}
+      />
+    ))
+  }
+</div>
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      // Retirer la classe active de tous les boutons
-      filterBtns.forEach((b) => {
-        b.classList.remove('active', 'bg-ink', 'text-paper', 'border-ink');
-        b.classList.add('bg-surface', 'text-ink', 'border-line');
-      });
+<ReferenceWall />
 
-      // Activer le bouton cliqué
-      btn.classList.add('active', 'bg-ink', 'text-paper', 'border-ink');
-      btn.classList.remove('bg-surface', 'text-ink', 'border-line');
-
-      const filter = btn.getAttribute('data-filter');
-
-      items.forEach((item) => {
-        const cat = item.getAttribute('data-cat');
-        if (filter === 'all' || cat === filter) {
-          (item as HTMLElement).style.display = 'block';
-        } else {
-          (item as HTMLElement).style.display = 'none';
-        }
-      });
-    });
-  });
-</script>

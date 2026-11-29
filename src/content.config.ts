@@ -19,3 +19,4 @@ const projets = defineCollection({
 });
 
 export const collections = { projets };
+

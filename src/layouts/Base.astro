@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { withBase } from '../lib/url';
 import { siteConfig } from '../config';
+import AmbientField from '../components/AmbientField.astro';
 
 interface Props {
   title: string;
@@ -23,6 +24,8 @@ const jsonLd = {
       '@id': `${origin.origin}#person`,
       name: siteConfig.owner,
       jobTitle: siteConfig.role,
+      description:
+        "Ingénieur d'études et chef de projet en infrastructures de recharge pour véhicules électriques : études, dimensionnement, chiffrage, travaux, mise en service, maintenance et supervision.",
       url: canonical.href,
       sameAs: [siteConfig.linkedin],
       address: {
@@ -38,7 +41,20 @@ const jsonLd = {
         'Courants faibles',
         'NF C 15-100',
         'Postes HT/BT',
+        'Gestion de projet',
+        'Supervision et maintenance',
         'Appels d’offres',
+      ],
+      hasCredential: [
+        {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'certification',
+          name: 'Certifications IRVE P1, P2, P3 — AC & DC',
+        },
+      ],
+      award: [
+        'Major de promotion — Master 2 EEEA (2024-2025)',
+        'Major de promotion — Master 1 EEEA (2022-2023)',
       ],
       alumniOf: [
         { '@type': 'CollegeOrUniversity', name: 'Université Jean Monnet — IUT de Roanne' },
@@ -54,6 +70,13 @@ const jsonLd = {
       areaServed: { '@type': 'AdministrativeArea', name: 'Auvergne-Rhône-Alpes' },
       founder: { '@id': `${origin.origin}#person` },
       knowsLanguage: ['fr', 'en'],
+      serviceType: [
+        'Études électriques',
+        'Ingénierie IRVE',
+        'Gestion de projet',
+        'Pilotage de travaux',
+        'Maintenance et supervision',
+      ],
     },
   ],
 };
@@ -70,7 +93,11 @@ const jsonLd = {
     <link rel="canonical" href={canonical.href} />
     <meta name="theme-color" content="#0B0B0C" />
     <meta name="author" content={siteConfig.owner} />
+
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={withBase('/favicon-32.png')} sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+    <link rel="manifest" href={withBase('/site.webmanifest')} />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
@@ -79,6 +106,7 @@ const jsonLd = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.href} />
     <meta property="og:image" content={ogImage.href} />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${siteConfig.name} — ${siteConfig.role}`} />
@@ -93,6 +121,7 @@ const jsonLd = {
   </head>
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <AmbientField variant="site" />
     <slot />
 
     <script>
@@ -117,3 +146,4 @@ const jsonLd = {
     </script>
   </body>
 </html>
+

@@ -34,9 +34,20 @@ for await (const file of walk(ROOT)) {
   const lines = (await readFile(file, 'utf8')).split('\n');
   lines.forEach((line, i) => {
     for (const rule of rules) {
-      if (rule.re.test(line)) {
-        violations.push(`${file}:${i + 1}  [${rule.name}]  ${line.trim().slice(0, 110)}`);
+      if (!rule.re.test(line)) continue;
+      // Exceptions documentées : seule l'ambiance (header, site, hero) peut boucler, à opacité réduite.
+      const ambienceMarkers = [
+        'unslop-exempt: ambience-header',
+        'unslop-exempt: ambience-site',
+        'unslop-exempt: ambience-hero',
+      ];
+      if (
+        rule.name === 'Animation en boucle' &&
+        ambienceMarkers.some((marker) => line.includes(marker))
+      ) {
+        continue;
       }
+      violations.push(`${file}:${i + 1}  [${rule.name}]  ${line.trim().slice(0, 110)}`);
     }
   });
 }

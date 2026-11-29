@@ -5,6 +5,8 @@ import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import CtaButton from '../../components/CtaButton.astro';
+import Icon from '../../components/Icon.astro';
+import ProjectVisual from '../../components/portfolio/ProjectVisual.astro';
 import { withBase } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -20,7 +22,18 @@ const position = tous.findIndex((item) => item.id === projet.id);
 const precedent = tous[position - 1];
 const suivant = tous[position + 1];
 
-const title = `${projet.data.client} — ${projet.data.title} | AGRAME Solutions`;
+const visuals = {
+  'zunder-genas-1mw': 'high-power',
+  'urssaf-aura-120-pdc': 'multi-site',
+  'xpo-circontrol-44kw': 'logistics',
+  'eve-carplug-chassieu': 'rapid',
+  'marche-dae-tertiaire-public': 'public',
+} as const;
+
+const visual = visuals[projet.id as keyof typeof visuals] ?? 'public';
+
+const title = `${projet.data.client} · ${projet.data.title} | AGRAME ZAKARIYA`;
+const annee = projet.data.annee === '—' ? 'Projet représentatif' : projet.data.annee;
 ---
 
 <Base title={title} description={projet.data.resume}>
@@ -28,58 +41,108 @@ const title = `${projet.data.client} — ${projet.data.title} | AGRAME Solutions
 
   <main id="contenu">
     <article>
-      <header class="border-b border-line">
-        <div class="container-page py-12 md:py-16">
-          <nav aria-label="Fil d’Ariane" class="font-mono text-[10px] uppercase tracking-[0.14em] text-steel">
+      <header class="relative overflow-hidden border-b border-paper/15 bg-ink text-paper">
+        <div class="tech-grid absolute inset-0 opacity-70" aria-hidden="true"></div>
+
+        <div class="container-page relative py-12 md:py-16 lg:py-20">
+          <nav aria-label="Fil d’Ariane" class="font-mono text-[10px] uppercase tracking-[0.14em] text-paper/50">
             <ol class="flex flex-wrap items-center gap-2">
-              <li><a class="link-underline hover:text-ink" href={withBase('/')}>Accueil</a></li>
+              <li><a class="link-underline hover:text-paper" href={withBase('/')}>Accueil</a></li>
               <li aria-hidden="true">/</li>
-              <li><a class="link-underline hover:text-ink" href={`${withBase('/')}#realisations`}>Réalisations</a></li>
+              <li><a class="link-underline hover:text-paper" href={`${withBase('/')}#realisations`}>Réalisations</a></li>
               <li aria-hidden="true">/</li>
-              <li aria-current="page" class="text-ink/60">{projet.data.client}</li>
+              <li aria-current="page" class="text-paper/75">{projet.data.client}</li>
             </ol>
           </nav>
 
-          <p class="mt-10 font-mono text-[10px] uppercase tracking-[0.18em] text-yellow-ink">
-            {projet.data.annee} · {projet.data.typologie}
-          </p>
+          <div class="mt-10 grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <div class="lg:col-span-7">
+              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-yellow">
+                {annee} · {projet.data.typologie}
+              </p>
 
-          <h1 class="mt-4 max-w-4xl text-[clamp(2rem,4.6vw,3.25rem)]">{projet.data.title}</h1>
+              <h1 class="mt-4 max-w-[18ch] text-[clamp(2rem,4.6vw,3.5rem)] leading-[0.98] text-paper">
+                {projet.data.title}
+              </h1>
 
-          <p class="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-steel">{projet.data.resume}</p>
+              <p class="mt-6 max-w-2xl text-[1.0625rem] leading-relaxed text-paper/65">{projet.data.resume}</p>
+            </div>
 
-          <dl class="mt-10 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-3">
+            <div class="lg:col-span-5">
+              <div class="border border-paper/20 bg-ink-2 p-4 text-paper/80">
+                <ProjectVisual variant={visual} />
+              </div>
+              <p class="mt-3 text-right font-mono text-[9px] uppercase tracking-[0.14em] text-paper/35">
+                Schéma technique · {projet.data.puissance}
+              </p>
+            </div>
+          </div>
+
+          <dl class="mt-10 grid grid-cols-2 gap-px border border-paper/15 bg-paper/15 sm:grid-cols-4">
             {
               projet.data.metrics.map((metric) => (
-                <div class="bg-surface px-5 py-4">
-                  <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-steel">{metric.label}</dt>
-                  <dd class="mt-1.5 text-[1.125rem] font-semibold tracking-[-0.03em]">{metric.value}</dd>
+                <div class="bg-ink px-5 py-4">
+                  <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-paper/45">{metric.label}</dt>
+                  <dd class="mt-1.5 text-[1.0625rem] font-semibold tracking-[-0.03em] text-paper">{metric.value}</dd>
                 </div>
               ))
             }
-            <div class="bg-surface px-5 py-4">
-              <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-steel">Client</dt>
-              <dd class="mt-1.5 text-[0.9375rem] font-semibold">{projet.data.client}</dd>
+            <div class="bg-ink px-5 py-4">
+              <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-paper/45">Cadre</dt>
+              <dd class="mt-1.5 text-[0.9375rem] font-semibold text-paper">Mission salariée</dd>
             </div>
           </dl>
         </div>
       </header>
 
       <div class="container-page py-14 md:py-20">
-        <div class="prose-agrame">
-          <Content />
+        <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-8">
+            <div class="prose-agrame">
+              <Content />
+            </div>
+          </div>
+
+          <aside class="lg:col-span-4">
+            <div class="border-l-2 border-yellow bg-surface p-5 md:p-6">
+              <p class="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-yellow-ink">
+                <Icon name="shield" size={15} />
+                Confidentialité
+              </p>
+              <p class="mt-3 text-[0.875rem] leading-relaxed text-ink/75">
+                Cette fiche décrit mon intervention, pas la propriété du projet. Aucun montant, marge,
+                plan d’exécution, calibre de départ ou donnée contractuelle n’est publié.
+              </p>
+            </div>
+
+            <div class="mt-8 border-t border-line pt-5">
+              <p class="font-mono text-[9px] uppercase tracking-[0.16em] text-steel">Poursuivre</p>
+              <ul class="mt-3 space-y-3">
+                <li>
+                  <a class="link-underline text-[0.9375rem] font-medium" href={`${withBase('/')}#realisations`}>
+                    Toutes les réalisations
+                  </a>
+                </li>
+                <li>
+                  <a class="link-underline text-[0.9375rem] font-medium" href={`${withBase('/')}#contact`}>
+                    Parler d’un projet
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </aside>
         </div>
       </div>
 
       <div class="border-t border-line bg-surface">
         <div class="container-page flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
           <div>
-            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-steel">Poursuivre la lecture</p>
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-steel">Prochain projet</p>
             <p class="mt-2 text-[1.0625rem] font-semibold tracking-[-0.02em]">
-              Retrouvez l’ensemble des réalisations et références.
+              Un besoin d’étude, de pilotage ou de supervision ?
             </p>
           </div>
-          <CtaButton href={`${withBase('/')}#realisations`} label="Tous les projets" />
+          <CtaButton href={`${withBase('/')}#contact`} label="Me contacter" />
         </div>
       </div>
 

@@ -10,3 +10,4 @@ export function withBase(path: string, base: string = import.meta.env.BASE_URL ?
 
   return clean === '' ? root : root + clean;
 }
+

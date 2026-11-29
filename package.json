@@ -10,6 +10,7 @@
     "check": "astro check",
     "test": "vitest run",
     "og": "node scripts/generate-og.mjs",
+    "icons": "node scripts/generate-icons.mjs",
     "unslop": "node scripts/check-unslop.mjs"
   },
   "dependencies": {
